@@ -160,6 +160,32 @@ export function Contact({
               </p>
             </Reveal>
 
+            {/* Main actions */}
+            <Reveal delay={0.12}>
+              <div className="mt-8 flex flex-wrap gap-3">
+                {contact.phoneHref && (
+                  <a
+                    href={contact.phoneHref}
+                    className="inline-flex items-center gap-3 bg-gold px-7 py-4 font-sans text-[0.66rem] font-semibold uppercase tracking-[0.24em] text-wine-deep shadow-[0_12px_32px_-12px_rgba(217,184,114,0.5)] transition-colors duration-500 ease-lux hover:bg-cream-soft"
+                  >
+                    {Icons.phone}
+                    Zadzwoń
+                  </a>
+                )}
+                {contact.whatsappUrl && (
+                  <a
+                    href={`${contact.whatsappUrl}?text=${encodeURIComponent("Dzień dobry, chciałbym umówić wizytę w Primero Studio.")}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-3 border border-champagne/40 px-7 py-4 font-sans text-[0.66rem] font-medium uppercase tracking-[0.24em] text-cream transition-colors duration-500 ease-lux hover:border-gold hover:text-gold"
+                  >
+                    {Icons.whatsapp}
+                    Napisz na WhatsApp
+                  </a>
+                )}
+              </div>
+            </Reveal>
+
             {/* Contacts — two columns instead of one long list */}
             <ul className="mt-10 grid grid-cols-1 gap-x-10 gap-y-2 border-t border-cream/10 pt-6 sm:grid-cols-2 lg:mt-14">
               {contacts.map((c, i) => (
