@@ -1,17 +1,17 @@
+import Link from "next/link";
 import { SectionLabel } from "@/components/ui/section-label";
 import { Heading } from "@/components/ui/heading";
 import { Monogram } from "@/components/ui/monogram";
 import { LeadForm } from "@/components/lead-form";
 import { Reveal } from "@/components/reveal";
 import { StudioMap } from "@/components/ui/studio-map";
+import { WhatsAppMessage } from "@/components/whatsapp-message";
 import { addressLine, displayHours } from "@/lib/display";
+import { WINTER_NOTE } from "@/lib/pricing";
 import type { ContactConfig } from "@/lib/site-config";
 import type { Service } from "@/lib/services";
-import Link from "next/link";
-import { WhatsAppMessage } from "@/components/whatsapp-message";
-import { WINTER_NOTE } from "@/lib/pricing";
 
-/** Packages people ask about most — shown under the contacts with their price. */
+/** Packages people ask about most — shown at the bottom with their price. */
 const POPULAR_SLUGS = [
   "pranie-wnetrza",
   "ochrona-na-zime",
@@ -61,6 +61,36 @@ const Icons = {
   ),
 };
 
+function Arrow({ className }: { className?: string }) {
+  return (
+    <svg
+      width="22"
+      height="10"
+      viewBox="0 0 26 12"
+      fill="none"
+      aria-hidden
+      className={className}
+    >
+      <path
+        d="M0 6h24M19 1l5 5-5 5"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/** Small uppercase caption used across the site. */
+function Caption({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="block font-sans text-[10px] uppercase tracking-[0.32em] text-cream/45">
+      {children}
+    </span>
+  );
+}
+
 export function Contact({
   contact,
   hours = [],
@@ -68,67 +98,57 @@ export function Contact({
   winter = false,
 }: {
   contact: ContactConfig;
+  /** Opening hours from the CMS settings — the same source as the footer. */
+  hours?: { days: string; hours: string }[];
   /** Packages from the CMS; the popular ones are listed with prices. */
   packages?: Service[];
   /** Show the winter price-list note under the popular packages. */
   winter?: boolean;
-  /** Opening hours from the CMS settings — the same source as the footer. */
-  hours?: { days: string; hours: string }[];
 }) {
-  const contacts = [
+  const address = contact.addressLines.length
+    ? addressLine(contact.addressLines)
+    : null;
+  const hourRows = displayHours(hours);
+
+  // The three things people open this page for.
+  const actions = [
     contact.phoneHref && contact.phoneDisplay
       ? {
+          key: "phone",
           icon: Icons.phone,
-          label: "Telefon",
-          lines: [contact.phoneDisplay],
+          label: "Zadzwoń",
+          value: contact.phoneDisplay,
+          note: "Odbieramy codziennie w godzinach pracy",
           href: contact.phoneHref,
           external: false,
+          primary: true,
         }
       : null,
     contact.whatsappUrl
       ? {
+          key: "whatsapp",
           icon: Icons.whatsapp,
           label: "WhatsApp",
-          lines: [contact.phoneDisplay ?? "Napisz na WhatsApp"],
+          value: "Napisz do nas",
+          note: "Odpowiadamy szybko, także w weekend",
           href: contact.whatsappUrl,
           external: true,
+          primary: false,
         }
       : null,
-    {
-      icon: Icons.instagram,
-      label: "Instagram",
-      lines: [contact.instagramHandle],
-      href: contact.instagramUrl,
-      external: true,
-    },
-    contact.email
+    address && contact.mapsUrl
       ? {
-          icon: Icons.email,
-          label: "E-mail",
-          lines: [contact.email],
-          href: `mailto:${contact.email}`,
-          external: false,
-        }
-      : null,
-    contact.addressLines.length
-      ? {
+          key: "map",
           icon: Icons.pin,
-          label: "Adres",
-          lines: [addressLine(contact.addressLines)],
+          label: "Dojazd",
+          value: address,
+          note: "Wyznacz trasę w Mapach Google",
           href: contact.mapsUrl,
-          external: Boolean(contact.mapsUrl),
+          external: true,
+          primary: false,
         }
       : null,
-    hours.length
-      ? {
-          icon: Icons.clock,
-          label: "Godziny pracy",
-          lines: displayHours(hours).map((h) => `${h.days}: ${h.hours}`),
-          href: null,
-          external: false,
-        }
-      : null,
-  ].filter((item): item is NonNullable<typeof item> => Boolean(item));
+  ].filter((a): a is NonNullable<typeof a> => Boolean(a));
 
   const popular = POPULAR_SLUGS.map((slug) =>
     packages.find((p) => p.slug === slug),
@@ -157,13 +177,12 @@ export function Contact({
         <Monogram className="h-[80vh] w-auto" />
       </div>
 
-      <div className="relative z-10 mx-auto grid max-w-[1500px] grid-cols-1 gap-10 px-6 pb-14 pt-28 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:pb-20 lg:pt-40">
-        {/* Left — heading + contacts */}
-        <div className="lg:col-span-7">
+      <div className="relative z-10 mx-auto max-w-[1500px] px-6 pb-16 pt-28 lg:px-12 lg:pb-24 lg:pt-40">
+        {/* ── Heading ───────────────────────────────────────── */}
+        <div className="max-w-3xl">
           <Reveal>
             <SectionLabel index="07">Kontakt</SectionLabel>
           </Reveal>
-
           <Reveal delay={0.05}>
             <Heading
               as="h1"
@@ -174,183 +193,175 @@ export function Contact({
               <br />w Primero Studio.
             </Heading>
           </Reveal>
-
           <Reveal delay={0.1}>
-            <p className="mt-7 max-w-md font-sans text-base leading-relaxed text-cream/65">
-              Zadbamy o każdy detal. Ty cieszysz się efektem.
+            <p className="mt-7 max-w-xl font-sans text-base leading-relaxed text-cream/65">
+              Zadzwoń, napisz albo przyjedź. Oględziny i wycena na miejscu są
+              bezpłatne, bez zaliczki.
             </p>
           </Reveal>
+        </div>
 
-          {/* Quick actions — the three things people come here for */}
-          <Reveal delay={0.12}>
-            <div className="mt-8 flex max-w-md flex-wrap gap-3">
-              {contact.phoneHref && (
-                <a
-                  href={contact.phoneHref}
-                  className="group inline-flex flex-1 items-center justify-center gap-2.5 bg-gold px-6 py-4 font-sans text-[0.66rem] font-semibold uppercase tracking-[0.24em] text-wine-deep shadow-[0_12px_32px_-12px_rgba(217,184,114,0.5)] transition-colors duration-500 ease-lux hover:bg-cream-soft"
-                >
-                  {Icons.phone}
-                  Zadzwoń
-                </a>
-              )}
-              {contact.whatsappUrl && (
-                <a
-                  href={contact.whatsappUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-2.5 border border-champagne/40 px-6 py-4 font-sans text-[0.66rem] font-medium uppercase tracking-[0.24em] text-cream transition-colors duration-500 ease-lux hover:border-gold hover:text-gold"
-                >
-                  {Icons.whatsapp}
-                  WhatsApp
-                </a>
-              )}
-              {contact.mapsUrl && (
-                <a
-                  href={contact.mapsUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2.5 border border-champagne/40 px-6 py-4 font-sans text-[0.66rem] font-medium uppercase tracking-[0.24em] text-cream transition-colors duration-500 ease-lux hover:border-gold hover:text-gold"
-                >
-                  {Icons.pin}
-                  Wyznacz trasę
-                </a>
-              )}
-            </div>
-          </Reveal>
-
-          {contact.whatsappUrl && (
-            <Reveal delay={0.14}>
-              <div className="mt-6 max-w-md">
-                <WhatsAppMessage whatsappUrl={contact.whatsappUrl} />
-              </div>
-            </Reveal>
-          )}
-
-          {/* Contact timeline */}
-          <ul className="relative mt-8 max-w-md lg:mt-12">
-            <span
-              aria-hidden
-              className="absolute bottom-6 left-[19px] top-6 w-px bg-cream/12"
-            />
-            {contacts.map((c, i) => (
-              <Reveal as="li" key={c.label} delay={0.15 + i * 0.07}>
-                <div className="relative flex items-start gap-5 py-3.5">
-                  <span className="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-cream/15 bg-wine-deep text-gold">
-                    {c.icon}
+        {/* ── Three actions ─────────────────────────────────── */}
+        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3 lg:mt-16 lg:gap-5">
+          {actions.map((a, i) => (
+            <Reveal key={a.key} delay={0.12 + i * 0.06}>
+              <a
+                href={a.href}
+                target={a.external ? "_blank" : undefined}
+                rel={a.external ? "noreferrer" : undefined}
+                className={
+                  a.primary
+                    ? "group flex h-full flex-col justify-between rounded-2xl border border-gold/50 bg-gold/[0.06] p-6 transition-colors duration-500 ease-lux hover:border-gold sm:p-7"
+                    : "group flex h-full flex-col justify-between rounded-2xl border border-cream/12 bg-wine/40 p-6 transition-colors duration-500 ease-lux hover:border-champagne/50 sm:p-7"
+                }
+              >
+                <div className="flex items-center justify-between">
+                  <span className="grid h-11 w-11 place-items-center rounded-full border border-cream/15 text-gold">
+                    {a.icon}
                   </span>
-                  <div className="pt-1">
-                    <span className="block font-sans text-[10px] uppercase tracking-[0.32em] text-cream/45">
-                      {c.label}
-                    </span>
-                    {c.href ? (
-                      <a
-                        href={c.href}
-                        target={c.external ? "_blank" : undefined}
-                        rel={c.external ? "noreferrer" : undefined}
-                        className="mt-1.5 block space-y-0.5 text-cream/85 transition-colors hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
-                      >
-                        {c.lines.map((line) => (
-                          <span
-                            key={line}
-                            className="block font-sans text-sm sm:text-base"
-                          >
-                            {line}
-                          </span>
-                        ))}
-                      </a>
-                    ) : (
-                      <div className="mt-1.5 space-y-0.5">
-                        {c.lines.map((line) => (
-                          <p
-                            key={line}
-                            className="font-sans text-sm text-cream/85 sm:text-base"
-                          >
-                            {line}
-                          </p>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+                  <Arrow className="text-cream/40 transition-transform duration-500 ease-lux group-hover:translate-x-1 group-hover:text-gold" />
                 </div>
-              </Reveal>
-            ))}
-          </ul>
+                <div className="mt-8">
+                  <Caption>{a.label}</Caption>
+                  <span
+                    className={
+                      a.primary
+                        ? "mt-2 block font-display text-2xl font-semibold text-gold"
+                        : "mt-2 block font-display text-xl font-semibold text-cream transition-colors duration-300 group-hover:text-gold"
+                    }
+                  >
+                    {a.value}
+                  </span>
+                  <span className="mt-2 block font-sans text-[13px] text-cream/50">
+                    {a.note}
+                  </span>
+                </div>
+              </a>
+            </Reveal>
+          ))}
+        </div>
 
-          {contact.mapsUrl && (
-            <Reveal delay={0.5}>
-              <StudioMap
-                href={contact.mapsUrl}
-                zoom={12}
-                mobileZoom={11}
-                className="mt-6 h-56 max-w-md rounded-xl border border-cream/10 transition-colors duration-500 hover:border-champagne/50"
+        {/* Instagram + e-mail — secondary, one line */}
+        <Reveal delay={0.3}>
+          <p className="mt-5 flex flex-wrap gap-x-8 gap-y-2 font-sans text-sm text-cream/55">
+            <a
+              href={contact.instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 transition-colors hover:text-gold"
+            >
+              <span className="text-gold">{Icons.instagram}</span>
+              {contact.instagramHandle}
+            </a>
+            {contact.email && (
+              <a
+                href={`mailto:${contact.email}`}
+                className="inline-flex items-center gap-2 transition-colors hover:text-gold"
+              >
+                <span className="text-gold">{Icons.email}</span>
+                {contact.email}
+              </a>
+            )}
+          </p>
+        </Reveal>
+
+        {/* ── Form + WhatsApp / hours & map ─────────────────── */}
+        <div className="mt-14 grid grid-cols-1 gap-5 lg:mt-20 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <Reveal delay={0.1} className="h-full">
+              <LeadForm
+                deliveryEnabled={contact.leadDeliveryEnabled}
+                fallbackUrl={contact.whatsappUrl ?? contact.instagramUrl}
               />
             </Reveal>
-          )}
+          </div>
 
-          {popular.length > 0 && (
-            <Reveal delay={0.2}>
-              <div className="mt-10 max-w-md">
-                <span className="font-sans text-[11px] uppercase tracking-[0.32em] text-cream/50">
-                  Najczęściej wybierane pakiety
-                </span>
-                <ul className="mt-4 divide-y divide-cream/10 border-y border-cream/10">
-                  {popular.map((p) => (
-                    <li key={p.slug}>
-                      <Link
-                        href={`/pakiety/${p.slug}`}
-                        className="group flex items-center justify-between gap-4 py-4 transition-colors duration-300 hover:text-gold"
-                      >
-                        <span className="font-sans text-sm text-cream/85 transition-colors duration-300 group-hover:text-gold sm:text-base">
-                          {p.name}
-                        </span>
-                        <span className="flex shrink-0 items-center gap-3">
-                          <span className="font-display text-base font-semibold text-gold">
-                            {p.price}
-                          </span>
-                          <svg
-                            width="20"
-                            height="10"
-                            viewBox="0 0 26 12"
-                            fill="none"
-                            aria-hidden
-                            className="text-cream/40 transition-transform duration-500 ease-lux group-hover:translate-x-1 group-hover:text-gold"
-                          >
-                            <path
-                              d="M0 6h24M19 1l5 5-5 5"
-                              stroke="currentColor"
-                              strokeWidth="1.2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-3 font-sans text-[11px] leading-relaxed text-cream/40">
-                  {winter ? `${WINTER_NOTE} ` : ""}Wszystkie pakiety i ceny:{" "}
-                  <Link
-                    href="/pakiety"
-                    className="text-champagne underline-offset-4 hover:underline"
-                  >
-                    zobacz cennik →
-                  </Link>
-                </p>
+          <div className="flex flex-col gap-5 lg:col-span-5">
+            {contact.whatsappUrl && (
+              <Reveal delay={0.15}>
+                <WhatsAppMessage whatsappUrl={contact.whatsappUrl} />
+              </Reveal>
+            )}
+
+            <Reveal delay={0.2} className="flex-1">
+              <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-cream/12 bg-wine/40">
+                <div className="grid grid-cols-2 gap-6 p-6 sm:p-7">
+                  <div>
+                    <Caption>Godziny pracy</Caption>
+                    <div className="mt-2 space-y-0.5">
+                      {hourRows.map((h) => (
+                        <p
+                          key={h.days}
+                          className="font-sans text-sm text-cream/85"
+                        >
+                          {h.days}: {h.hours}
+                        </p>
+                      ))}
+                    </div>
+                  </div>
+                  {address && (
+                    <div>
+                      <Caption>Adres</Caption>
+                      <p className="mt-2 font-sans text-sm text-cream/85">
+                        {address}
+                      </p>
+                    </div>
+                  )}
+                </div>
+                {contact.mapsUrl && (
+                  <StudioMap
+                    href={contact.mapsUrl}
+                    zoom={12}
+                    mobileZoom={11}
+                    className="min-h-[13rem] flex-1 border-t border-cream/10"
+                  />
+                )}
               </div>
             </Reveal>
-          )}
+          </div>
         </div>
 
-        {/* Right — lead form */}
-        <div className="lg:col-span-5 lg:col-start-8">
-          <Reveal delay={0.15} className="lg:sticky lg:top-24">
-            <LeadForm
-              deliveryEnabled={contact.leadDeliveryEnabled}
-              fallbackUrl={contact.whatsappUrl ?? contact.instagramUrl}
-            />
-          </Reveal>
-        </div>
+        {/* ── Popular packages ──────────────────────────────── */}
+        {popular.length > 0 && (
+          <div className="mt-14 lg:mt-20">
+            <Reveal>
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <Caption>Najczęściej wybierane pakiety</Caption>
+                <Link
+                  href="/pakiety"
+                  className="font-sans text-[11px] uppercase tracking-[0.24em] text-champagne transition-colors hover:text-gold"
+                >
+                  Pełny cennik →
+                </Link>
+              </div>
+            </Reveal>
+            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {popular.map((p, i) => (
+                <Reveal key={p.slug} delay={0.05 + i * 0.05}>
+                  <Link
+                    href={`/pakiety/${p.slug}`}
+                    className="group flex h-full flex-col justify-between rounded-2xl border border-cream/12 bg-wine/40 p-6 transition-colors duration-500 ease-lux hover:border-champagne/50"
+                  >
+                    <span className="font-display text-base font-semibold uppercase tracking-[0.1em] text-cream transition-colors duration-300 group-hover:text-champagne">
+                      {p.name}
+                    </span>
+                    <span className="mt-6 flex items-center justify-between">
+                      <span className="font-display text-2xl font-bold text-gold">
+                        {p.price}
+                      </span>
+                      <Arrow className="text-cream/40 transition-transform duration-500 ease-lux group-hover:translate-x-1 group-hover:text-gold" />
+                    </span>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+            {winter && (
+              <p className="mt-4 font-sans text-[11px] text-cream/40">
+                {WINTER_NOTE} Ostateczną wycenę potwierdzamy po oględzinach.
+              </p>
+            )}
+          </div>
+        )}
       </div>
     </section>
   );
