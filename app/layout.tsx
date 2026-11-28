@@ -5,9 +5,9 @@ import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 // Kept under 60 characters — Google rewrites long titles wholesale.
-const TITLE = "Detailing Łódź — korekta lakieru i ceramika | Primero Studio";
+const TITLE = "Auto Detailing Łódź — polerowanie, ceramika | Primero Studio";
 const DESCRIPTION =
-  "Studio detailingu w Łodzi. Powłoki ceramiczne, korekta lakieru, usuwanie wgnieceń bez lakierowania (PDR) i detailing wnętrza. Bezpłatna wycena — ul. Papiernicza 7R.";
+  "Auto detailing w Łodzi: polerowanie lakieru, powłoki ceramiczne z gwarancją do 5 lat, wosk i pranie tapicerki. Bezpłatna wycena — Papiernicza 7R, Widzew.";
 
 export const metadata: Metadata = {
   // Anchors every relative URL Next generates: canonicals, OG tags, sitemap.

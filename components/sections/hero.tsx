@@ -21,7 +21,7 @@ const rise = {
   }),
 };
 
-const KEYWORDS = ["Korekta lakieru", "Ceramika", "PDR", "Wnętrza"];
+const KEYWORDS = ["Polerowanie", "Ceramika", "Wosk", "Pranie tapicerki", "PDR"];
 
 // Generic on purpose: the photo is swapped in Sanity, the alt would go stale.
 const HERO_ALT = "Samochód po detailingu w Primero Studio w Łodzi";
@@ -103,7 +103,7 @@ export function Hero({
               animate="show"
               className="mb-6 block font-sans text-[11px] font-medium tracking-[0.34em] text-champagne/90"
             >
-              Detailing samochodowy · Łódź
+              Auto detailing · Łódź
             </motion.span>
             <motion.span
               custom={1}
@@ -140,8 +140,8 @@ export function Hero({
             animate="show"
             className="mt-7 max-w-sm font-sans text-base leading-relaxed text-cream/75"
           >
-            Profesjonalny detailing, ochrona lakieru i pielęgnacja wnętrz
-            w&nbsp;Łodzi.
+            Polerowanie lakieru, powłoki ceramiczne, wosk i pranie tapicerki
+            w&nbsp;Łodzi. Bezpłatna wycena na miejscu.
           </motion.p>
 
           <motion.div
