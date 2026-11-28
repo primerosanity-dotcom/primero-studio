@@ -27,7 +27,7 @@ function TileLayer({
 }: {
   zoom: number;
   className?: string;
-  /** 7 tiles across instead of 5, for full-width frames. */
+  /** 9 tiles across instead of 5, for full-width frames. */
   wide?: boolean;
 }) {
   const { lat, lng } = COMPANY.geo;
@@ -40,7 +40,8 @@ function TileLayer({
 
   // 5×5 tiles around the pin cover frames up to ~1000×1000 px.
   const tiles: { key: string; src: string; left: number; top: number }[] = [];
-  const spread = wide ? 3 : 2;
+  // Wide frames get more tiles across only; the height stays within 5 rows.
+  const spread = wide ? 4 : 2;
   for (let dx = -spread; dx <= spread; dx++) {
     for (let dy = -2; dy <= 2; dy++) {
       const x = tx + dx;
