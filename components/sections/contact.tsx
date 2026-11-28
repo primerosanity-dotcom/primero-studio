@@ -244,16 +244,46 @@ export function Contact({
           </div>
         </div>
 
-        {/* Map — full width under both columns, no empty gap beside the form */}
+        {/* Map — full width and tall, with a directions card over it */}
         {contact.mapsUrl && (
           <Reveal delay={0.2}>
-            <StudioMap
-              href={contact.mapsUrl}
-              zoom={13}
-              mobileZoom={12}
-              wide
-              className="mt-12 h-64 w-full rounded-2xl border border-cream/10 transition-colors duration-500 hover:border-champagne/50 sm:h-72 lg:mt-16"
-            />
+            <div
+              className="relative mt-12 lg:mt-16 lg:[--pin-x:64%]"
+            >
+              <StudioMap
+                href={contact.mapsUrl}
+                zoom={13}
+                mobileZoom={12}
+                wide
+                className="h-80 w-full rounded-2xl border border-cream/10 transition-colors duration-500 hover:border-champagne/50 sm:h-96 lg:h-[30rem]"
+              />
+              <div className="mt-4 rounded-2xl border border-champagne/25 bg-wine-deep/95 p-6 sm:p-7 lg:absolute lg:bottom-8 lg:left-8 lg:mt-0 lg:w-[22rem] lg:backdrop-blur">
+                <span className="block font-sans text-[10px] uppercase tracking-[0.32em] text-cream/45">
+                  Dojazd
+                </span>
+                {contact.addressLines.length > 0 && (
+                  <p className="mt-2 font-display text-lg font-semibold text-cream">
+                    {addressLine(contact.addressLines)}
+                  </p>
+                )}
+                {hours.length > 0 && (
+                  <p className="mt-1.5 font-sans text-sm text-cream/60">
+                    {displayHours(hours)
+                      .map((h) => `${h.days}: ${h.hours}`)
+                      .join(" · ")}
+                  </p>
+                )}
+                <a
+                  href={contact.mapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-5 inline-flex items-center gap-2.5 bg-gold px-6 py-3.5 font-sans text-[0.66rem] font-semibold uppercase tracking-[0.24em] text-wine-deep transition-colors duration-500 ease-lux hover:bg-cream-soft"
+                >
+                  {Icons.pin}
+                  Wyznacz trasę
+                </a>
+              </div>
+            </div>
           </Reveal>
         )}
       </div>
