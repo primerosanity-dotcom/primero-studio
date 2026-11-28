@@ -84,7 +84,7 @@ export async function ProjectsGrid({
         <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
           {items.map((p, i) => (
             <Reveal key={p.slug} delay={0.05 + i * 0.06}>
-              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-cream/12 bg-wine/40 transition-colors duration-500 ease-lux hover:border-champagne/50">
+              <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-cream/12 bg-wine/40 transition-colors duration-500 ease-lux hover:border-champagne/50">
                 <MediaSlot
                   src={p.image}
                   alt={`${p.car} — ${p.service}`}
@@ -105,7 +105,7 @@ export async function ProjectsGrid({
                   <h3 className="mt-3 font-display text-lg font-semibold uppercase tracking-[0.06em] text-cream sm:text-xl">
                     <Link
                       href={`/realizacje/${p.slug}`}
-                      className="transition-colors duration-300 hover:text-gold"
+                      className="transition-colors duration-300 hover:text-gold after:absolute after:inset-0 after:z-0 after:content-['']"
                     >
                       {p.car}
                     </Link>
@@ -116,7 +116,7 @@ export async function ProjectsGrid({
 
                   <Link
                     href={`/realizacje/${p.slug}`}
-                    className="group/link mt-5 inline-flex items-center gap-2.5 self-start font-sans text-[0.66rem] font-medium uppercase tracking-[0.22em] text-champagne transition-colors duration-300 hover:text-gold"
+                    className="group/link relative z-10 mt-5 inline-flex items-center gap-2.5 self-start font-sans text-[0.66rem] font-medium uppercase tracking-[0.22em] text-champagne transition-colors duration-300 hover:text-gold"
                   >
                     Zobacz szczegóły
                     <Arrow />
