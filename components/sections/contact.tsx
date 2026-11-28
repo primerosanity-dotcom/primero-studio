@@ -1,23 +1,14 @@
-import Link from "next/link";
 import { SectionLabel } from "@/components/ui/section-label";
 import { Heading } from "@/components/ui/heading";
 import { Monogram } from "@/components/ui/monogram";
 import { LeadForm } from "@/components/lead-form";
 import { Reveal } from "@/components/reveal";
 import { StudioMap } from "@/components/ui/studio-map";
-import { WhatsAppMessage } from "@/components/whatsapp-message";
 import { addressLine, displayHours } from "@/lib/display";
-import { WINTER_NOTE } from "@/lib/pricing";
 import type { ContactConfig } from "@/lib/site-config";
-import type { Service } from "@/lib/services";
 
-/** Packages people ask about most — shown at the bottom with their price. */
-const POPULAR_SLUGS = [
-  "pranie-wnetrza",
-  "ochrona-na-zime",
-  "polerowanie-wosk",
-  "polerowanie-ceramika-1-rok",
-];
+/** Opens the WhatsApp chat with this text already typed in. */
+const WA_GREETING = "Dzień dobry, chciałbym umówić wizytę w Primero Studio.";
 
 const S = { stroke: "currentColor", strokeWidth: 1.3, fill: "none" } as const;
 
@@ -94,16 +85,10 @@ function Caption({ children }: { children: React.ReactNode }) {
 export function Contact({
   contact,
   hours = [],
-  packages = [],
-  winter = false,
 }: {
   contact: ContactConfig;
   /** Opening hours from the CMS settings — the same source as the footer. */
   hours?: { days: string; hours: string }[];
-  /** Packages from the CMS; the popular ones are listed with prices. */
-  packages?: Service[];
-  /** Show the winter price-list note under the popular packages. */
-  winter?: boolean;
 }) {
   const address = contact.addressLines.length
     ? addressLine(contact.addressLines)
@@ -130,8 +115,8 @@ export function Contact({
           icon: Icons.whatsapp,
           label: "WhatsApp",
           value: "Napisz do nas",
-          note: "Odpowiadamy szybko, także w weekend",
-          href: contact.whatsappUrl,
+          note: "",
+          href: `${contact.whatsappUrl}?text=${encodeURIComponent(WA_GREETING)}`,
           external: true,
           primary: false,
         }
@@ -150,9 +135,6 @@ export function Contact({
       : null,
   ].filter((a): a is NonNullable<typeof a> => Boolean(a));
 
-  const popular = POPULAR_SLUGS.map((slug) =>
-    packages.find((p) => p.slug === slug),
-  ).filter((p): p is Service => Boolean(p));
 
   return (
     <section
@@ -195,173 +177,99 @@ export function Contact({
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-7 max-w-xl font-sans text-base leading-relaxed text-cream/65">
-              Zadzwoń, napisz albo przyjedź. Oględziny i wycena na miejscu są
-              bezpłatne, bez zaliczki.
+              Zadzwoń, napisz albo zostaw zgłoszenie. Oględziny i wycena na
+              miejscu są bezpłatne.
             </p>
           </Reveal>
         </div>
 
-        {/* ── Three actions ─────────────────────────────────── */}
-        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3 lg:mt-16 lg:gap-5">
-          {actions.map((a, i) => (
-            <Reveal key={a.key} delay={0.12 + i * 0.06}>
-              <a
-                href={a.href}
-                target={a.external ? "_blank" : undefined}
-                rel={a.external ? "noreferrer" : undefined}
-                className={
-                  a.primary
-                    ? "group flex h-full flex-col justify-between rounded-2xl border border-gold/50 bg-gold/[0.06] p-6 transition-colors duration-500 ease-lux hover:border-gold sm:p-7"
-                    : "group flex h-full flex-col justify-between rounded-2xl border border-cream/12 bg-wine/40 p-6 transition-colors duration-500 ease-lux hover:border-champagne/50 sm:p-7"
-                }
-              >
-                <div className="flex items-center justify-between">
-                  <span className="grid h-11 w-11 place-items-center rounded-full border border-cream/15 text-gold">
+        {/* ── Contacts + map | form ──────────────────────────── */}
+        <div className="mt-12 grid grid-cols-1 gap-5 lg:mt-16 lg:grid-cols-12 lg:gap-6">
+          <div className="flex flex-col gap-4 lg:col-span-5">
+            {actions.map((a, i) => (
+              <Reveal key={a.key} delay={0.12 + i * 0.06}>
+                <a
+                  href={a.href}
+                  target={a.external ? "_blank" : undefined}
+                  rel={a.external ? "noreferrer" : undefined}
+                  className={
+                    a.primary
+                      ? "group flex items-center gap-5 rounded-2xl border border-gold/50 bg-gold/[0.06] p-5 transition-colors duration-500 ease-lux hover:border-gold sm:p-6"
+                      : "group flex items-center gap-5 rounded-2xl border border-cream/12 bg-wine/40 p-5 transition-colors duration-500 ease-lux hover:border-champagne/50 sm:p-6"
+                  }
+                >
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-cream/15 text-gold">
                     {a.icon}
                   </span>
-                  <Arrow className="text-cream/40 transition-transform duration-500 ease-lux group-hover:translate-x-1 group-hover:text-gold" />
-                </div>
-                <div className="mt-8">
-                  <Caption>{a.label}</Caption>
-                  <span
-                    className={
-                      a.primary
-                        ? "mt-2 block font-display text-2xl font-semibold text-gold"
-                        : "mt-2 block font-display text-xl font-semibold text-cream transition-colors duration-300 group-hover:text-gold"
-                    }
-                  >
-                    {a.value}
+                  <span className="min-w-0 flex-1">
+                    <Caption>{a.label}</Caption>
+                    <span
+                      className={
+                        a.primary
+                          ? "mt-1.5 block font-display text-xl font-semibold text-gold"
+                          : "mt-1.5 block font-display text-lg font-semibold text-cream transition-colors duration-300 group-hover:text-gold"
+                      }
+                    >
+                      {a.value}
+                    </span>
                   </span>
-                  <span className="mt-2 block font-sans text-[13px] text-cream/50">
-                    {a.note}
-                  </span>
-                </div>
-              </a>
-            </Reveal>
-          ))}
-        </div>
-
-        {/* Instagram + e-mail — secondary, one line */}
-        <Reveal delay={0.3}>
-          <p className="mt-5 flex flex-wrap gap-x-8 gap-y-2 font-sans text-sm text-cream/55">
-            <a
-              href={contact.instagramUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 transition-colors hover:text-gold"
-            >
-              <span className="text-gold">{Icons.instagram}</span>
-              {contact.instagramHandle}
-            </a>
-            {contact.email && (
-              <a
-                href={`mailto:${contact.email}`}
-                className="inline-flex items-center gap-2 transition-colors hover:text-gold"
-              >
-                <span className="text-gold">{Icons.email}</span>
-                {contact.email}
-              </a>
-            )}
-          </p>
-        </Reveal>
-
-        {/* ── Form + WhatsApp / hours & map ─────────────────── */}
-        <div className="mt-14 grid grid-cols-1 gap-5 lg:mt-20 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <Reveal delay={0.1} className="h-full">
-              <LeadForm
-                deliveryEnabled={contact.leadDeliveryEnabled}
-                fallbackUrl={contact.whatsappUrl ?? contact.instagramUrl}
-              />
-            </Reveal>
-          </div>
-
-          <div className="flex flex-col gap-5 lg:col-span-5">
-            {contact.whatsappUrl && (
-              <Reveal delay={0.15}>
-                <WhatsAppMessage whatsappUrl={contact.whatsappUrl} />
+                  <Arrow className="shrink-0 text-cream/40 transition-transform duration-500 ease-lux group-hover:translate-x-1 group-hover:text-gold" />
+                </a>
               </Reveal>
-            )}
+            ))}
 
-            <Reveal delay={0.2} className="flex-1">
-              <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-cream/12 bg-wine/40">
-                <div className="grid grid-cols-2 gap-6 p-6 sm:p-7">
-                  <div>
-                    <Caption>Godziny pracy</Caption>
-                    <div className="mt-2 space-y-0.5">
-                      {hourRows.map((h) => (
-                        <p
-                          key={h.days}
-                          className="font-sans text-sm text-cream/85"
-                        >
-                          {h.days}: {h.hours}
-                        </p>
-                      ))}
-                    </div>
-                  </div>
-                  {address && (
-                    <div>
-                      <Caption>Adres</Caption>
-                      <p className="mt-2 font-sans text-sm text-cream/85">
-                        {address}
-                      </p>
-                    </div>
-                  )}
+            <Reveal delay={0.3}>
+              <div className="overflow-hidden rounded-2xl border border-cream/12 bg-wine/40">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-5 py-4 sm:px-6">
+                  <Caption>Godziny pracy</Caption>
+                  <span className="font-sans text-sm text-cream/85">
+                    {hourRows.map((h) => `${h.days}: ${h.hours}`).join(" · ")}
+                  </span>
                 </div>
                 {contact.mapsUrl && (
                   <StudioMap
                     href={contact.mapsUrl}
                     zoom={12}
                     mobileZoom={11}
-                    className="min-h-[13rem] flex-1 border-t border-cream/10"
+                    className="h-56 border-t border-cream/10"
                   />
                 )}
               </div>
             </Reveal>
+
+            <Reveal delay={0.35}>
+              <p className="flex flex-wrap gap-x-8 gap-y-2 px-1 font-sans text-sm text-cream/55">
+                <a
+                  href={contact.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-gold"
+                >
+                  <span className="text-gold">{Icons.instagram}</span>
+                  {contact.instagramHandle}
+                </a>
+                {contact.email && (
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="inline-flex items-center gap-2 transition-colors hover:text-gold"
+                  >
+                    <span className="text-gold">{Icons.email}</span>
+                    {contact.email}
+                  </a>
+                )}
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="lg:col-span-7">
+            <Reveal delay={0.15} className="lg:sticky lg:top-24">
+              <LeadForm
+                deliveryEnabled={contact.leadDeliveryEnabled}
+                fallbackUrl={contact.whatsappUrl ?? contact.instagramUrl}
+              />
+            </Reveal>
           </div>
         </div>
-
-        {/* ── Popular packages ──────────────────────────────── */}
-        {popular.length > 0 && (
-          <div className="mt-14 lg:mt-20">
-            <Reveal>
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <Caption>Najczęściej wybierane pakiety</Caption>
-                <Link
-                  href="/pakiety"
-                  className="font-sans text-[11px] uppercase tracking-[0.24em] text-champagne transition-colors hover:text-gold"
-                >
-                  Pełny cennik →
-                </Link>
-              </div>
-            </Reveal>
-            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {popular.map((p, i) => (
-                <Reveal key={p.slug} delay={0.05 + i * 0.05}>
-                  <Link
-                    href={`/pakiety/${p.slug}`}
-                    className="group flex h-full flex-col justify-between rounded-2xl border border-cream/12 bg-wine/40 p-6 transition-colors duration-500 ease-lux hover:border-champagne/50"
-                  >
-                    <span className="font-display text-base font-semibold uppercase tracking-[0.1em] text-cream transition-colors duration-300 group-hover:text-champagne">
-                      {p.name}
-                    </span>
-                    <span className="mt-6 flex items-center justify-between">
-                      <span className="font-display text-2xl font-bold text-gold">
-                        {p.price}
-                      </span>
-                      <Arrow className="text-cream/40 transition-transform duration-500 ease-lux group-hover:translate-x-1 group-hover:text-gold" />
-                    </span>
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
-            {winter && (
-              <p className="mt-4 font-sans text-[11px] text-cream/40">
-                {WINTER_NOTE} Ostateczną wycenę potwierdzamy po oględzinach.
-              </p>
-            )}
-          </div>
-        )}
       </div>
     </section>
   );

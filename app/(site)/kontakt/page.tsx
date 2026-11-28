@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Contact } from "@/components/sections/contact";
 import { VisitInfo } from "@/components/sections/visit-info";
-import { getPackages, getSettings } from "@/lib/content";
-import { isWinterPricing } from "@/lib/pricing";
+import { getSettings } from "@/lib/content";
 import { OG_SHARED } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -14,19 +13,11 @@ export const metadata: Metadata = {
 };
 
 export default async function KontaktPage() {
-  const [{ contact, hours }, packages] = await Promise.all([
-    getSettings(),
-    getPackages(),
-  ]);
+  const { contact, hours } = await getSettings();
 
   return (
     <>
-      <Contact
-        contact={contact}
-        hours={hours}
-        packages={packages}
-        winter={isWinterPricing() && packages.some((p) => p.priceSeason)}
-      />
+      <Contact contact={contact} hours={hours} />
       <VisitInfo contact={contact} hours={hours} />
     </>
   );
