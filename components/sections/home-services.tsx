@@ -65,7 +65,7 @@ export async function HomeServices({ index = "03" }: { index?: string }) {
         <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
           {POPULAR.map((s, i) => (
             <Reveal key={s.id} delay={0.05 + i * 0.06}>
-              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-ink/12 bg-cream-soft/40 transition-colors duration-500 ease-lux hover:border-champagne/50">
+              <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-ink/12 bg-cream-soft/40 transition-colors duration-500 ease-lux hover:border-champagne/50">
                 <MediaSlot
                   src={s.image}
                   alt={s.title}
@@ -87,7 +87,7 @@ export async function HomeServices({ index = "03" }: { index?: string }) {
                   <h3 className="mt-5 font-display text-2xl font-semibold uppercase tracking-[0.12em] text-ink">
                     <Link
                       href={`/uslugi/${s.id}`}
-                      className="transition-colors duration-300 hover:text-champagne"
+                      className="transition-colors duration-300 hover:text-champagne after:absolute after:inset-0 after:z-0 after:content-['']"
                     >
                       {s.title}
                     </Link>
@@ -102,7 +102,7 @@ export async function HomeServices({ index = "03" }: { index?: string }) {
                     </span>
                   </div>
 
-                  <div className="mt-6 flex items-center gap-3">
+                  <div className="relative z-10 mt-6 flex items-center gap-3">
                     <Link
                       href="/kontakt"
                       className="group/btn inline-flex flex-1 items-center justify-between gap-6 bg-gold px-6 py-4 font-sans text-[0.66rem] font-semibold uppercase tracking-[0.24em] text-wine-deep shadow-[0_12px_32px_-12px_rgba(217,184,114,0.5)] transition-all duration-500 ease-lux hover:-translate-y-0.5 hover:bg-cream-soft active:translate-y-0 active:scale-[0.99]"

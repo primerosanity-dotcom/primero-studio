@@ -69,7 +69,7 @@ export function ServicesList({ services }: { services: PointService[] }) {
         <div className="mt-12 space-y-5 lg:mt-16">
           {services.map((s, i) => (
             <Reveal key={s.id} delay={0.05 + Math.min(i, 4) * 0.04}>
-              <article className="group grid grid-cols-1 overflow-hidden rounded-2xl border border-ink/12 bg-cream-soft/40 transition-colors duration-500 ease-lux hover:border-champagne/50 md:grid-cols-[minmax(0,380px)_1fr]">
+              <article className="group relative grid grid-cols-1 overflow-hidden rounded-2xl border border-ink/12 bg-cream-soft/40 transition-colors duration-500 ease-lux hover:border-champagne/50 md:grid-cols-[minmax(0,380px)_1fr]">
                 {/* Photo — drop the real file in /public/images/uslugi/<id>.png */}
                 <MediaSlot
                   src={s.image}
@@ -83,7 +83,7 @@ export function ServicesList({ services }: { services: PointService[] }) {
                   <div>
                     <div className="flex items-baseline justify-between gap-4">
                       <h2 className="font-display text-xl font-semibold uppercase tracking-[0.1em] text-ink transition-colors duration-300 group-hover:text-champagne sm:text-2xl">
-                        <Link href={`/uslugi/${s.id}`}>{s.title}</Link>
+                        <Link href={`/uslugi/${s.id}`} className="after:absolute after:inset-0 after:z-0 after:content-['']">{s.title}</Link>
                       </h2>
                       <span className="hidden shrink-0 font-sans text-[11px] tracking-[0.3em] text-champagne sm:block">
                         {s.n}
@@ -116,7 +116,7 @@ export function ServicesList({ services }: { services: PointService[] }) {
                     <span className="font-display text-2xl font-semibold text-ink">
                       {s.price}
                     </span>
-                    <div className="flex items-center gap-5">
+                    <div className="relative z-10 flex items-center gap-5">
                     <Link
                       href={`/uslugi/${s.id}`}
                       className="hidden font-sans text-[0.66rem] font-medium uppercase tracking-[0.2em] text-ink/50 transition-colors duration-300 hover:text-champagne sm:inline"

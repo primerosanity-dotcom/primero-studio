@@ -74,7 +74,7 @@ function PackageCard({
           className="aspect-[16/9] w-full"
         />
         {featured && (
-          <span className="absolute left-4 top-4 z-10 rounded-full bg-gold px-3 py-1 font-sans text-[9px] font-semibold uppercase tracking-[0.24em] text-wine-deep">
+          <span className="pointer-events-none absolute left-4 top-4 z-10 rounded-full bg-gold px-3 py-1 font-sans text-[9px] font-semibold uppercase tracking-[0.24em] text-wine-deep">
             Najczęściej wybierany
           </span>
         )}
@@ -96,7 +96,9 @@ function PackageCard({
           featured ? "text-gold" : "text-cream",
         )}
       >
-        {service.name}
+        <Link href={`/pakiety/${service.slug}`} className="after:absolute after:inset-0 after:z-0 after:content-['']">
+          {service.name}
+        </Link>
       </h3>
       <p className="mt-2 font-sans text-sm leading-relaxed text-cream/55">
         {service.tagline}
@@ -133,7 +135,7 @@ function PackageCard({
         ))}
       </ul>
 
-      <div className="mt-7 flex items-center gap-3">
+      <div className="relative z-10 mt-7 flex items-center gap-3">
         <button
           type="button"
           onClick={() => onBook(service)}

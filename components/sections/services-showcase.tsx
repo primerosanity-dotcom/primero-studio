@@ -74,7 +74,7 @@ function CardFooter({
         </span>
       </div>
 
-      <div className="mt-6 flex items-center gap-3">
+      <div className="relative z-10 mt-6 flex items-center gap-3">
         <PackageBookingButton
           summary={{
             name: service.name,
@@ -163,13 +163,15 @@ export async function ServicesShowcase({ index = "03" }: { index?: string }) {
           {/* Featured package — the site's "featured" card style (see /pakiety) */}
           {featured && (
             <Reveal delay={0.05}>
-              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gold/50 bg-gold/[0.05] transition-[translate,border-color,box-shadow] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-gold hover:shadow-[0_18px_44px_-28px_rgba(217,184,114,0.4)]">
+              <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-gold/50 bg-gold/[0.05] transition-[translate,border-color,box-shadow] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-gold hover:shadow-[0_18px_44px_-28px_rgba(217,184,114,0.4)]">
                 <div className="flex flex-1 flex-col p-6">
-                  <span className="self-start rounded-full bg-gold px-3 py-1 font-sans text-[9px] font-semibold uppercase tracking-[0.24em] text-wine-deep">
+                  <span className="pointer-events-none self-start rounded-full bg-gold px-3 py-1 font-sans text-[9px] font-semibold uppercase tracking-[0.24em] text-wine-deep">
                     {winter ? WINTER_BADGE : "Najczęściej wybierany"}
                   </span>
                   <h3 className="mt-3 font-display text-lg font-semibold uppercase tracking-[0.14em] text-gold sm:text-xl">
-                    {featured.name}
+                    <Link href={`/pakiety/${featured.slug}`} className="after:absolute after:inset-0 after:z-0 after:content-['']">
+                      {featured.name}
+                    </Link>
                   </h3>
                   <p className="mt-2 font-sans text-sm leading-relaxed text-cream/55">
                     {featured.short}
@@ -187,13 +189,15 @@ export async function ServicesShowcase({ index = "03" }: { index?: string }) {
 
           {SERVICES.map((s, i) => (
             <Reveal key={s.slug} delay={0.11 + i * 0.06}>
-              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-cream/12 bg-wine/40 transition-[translate,border-color,box-shadow] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-champagne/40 hover:shadow-[0_18px_44px_-28px_rgba(0,0,0,0.55)]">
+              <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-cream/12 bg-wine/40 transition-[translate,border-color,box-shadow] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-champagne/40 hover:shadow-[0_18px_44px_-28px_rgba(0,0,0,0.55)]">
                 <div className="flex flex-1 flex-col p-6">
                   <span className="font-sans text-[11px] tracking-[0.3em] text-champagne">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <h3 className="mt-3 font-display text-lg font-semibold uppercase tracking-[0.14em] text-cream transition-colors duration-300 group-hover:text-champagne sm:text-xl">
-                    {s.name}
+                    <Link href={`/pakiety/${s.slug}`} className="after:absolute after:inset-0 after:z-0 after:content-['']">
+                      {s.name}
+                    </Link>
                   </h3>
                   <p className="mt-2 font-sans text-sm leading-relaxed text-cream/55">
                     {s.short}
