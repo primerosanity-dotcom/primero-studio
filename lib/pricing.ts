@@ -9,13 +9,13 @@
  * The winter price is the current price, not a discount: never show the
  * seasonal price crossed out next to it (Omnibus 30-day rule).
  */
-export const WINTER_LAST_DAY = "2027-03-31";
+export const WINTER_LAST_DAY = "2027-02-28";
 
 /** Short label, e.g. for a badge. */
-export const WINTER_BADGE = "Cena zimowa · do 31.03";
+export const WINTER_BADGE = "Cena zimowa · do 28.02";
 
 /** Full sentence shown with the package prices. */
-export const WINTER_NOTE = "Cennik zimowy — ceny ważne do 31.03.2027.";
+export const WINTER_NOTE = "Cennik zimowy — ceny ważne do 28.02.2027.";
 
 /** Today's date in Warsaw as YYYY-MM-DD. */
 function warsawToday(now: Date): string {

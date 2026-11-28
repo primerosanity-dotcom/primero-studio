@@ -7,7 +7,7 @@ export type Service = {
   tagline: string;
   /** One-line summary for cards */
   short: string;
-  /** Display price, e.g. "od 799 zł" — the winter price until 31.03.2027 */
+  /** Display price, e.g. "od 799 zł" — the winter price until 28.02.2027 */
   price: string;
   /**
    * Regular (seasonal) price, e.g. "od 1 290 zł". Shown automatically from

@@ -16,12 +16,12 @@ export const pakiet = defineType({
     defineField({ name: "short", title: "Krótki opis (karta)", type: "text", rows: 2 }),
     defineField({
       name: "price", title: "Cena (tekst, np. od 349 zł)", type: "string",
-      description: "Do 31.03.2027 wpisz tu cenę zimową.",
+      description: "Do 28.02.2027 wpisz tu cenę zimową.",
     }),
     defineField({ name: "priceValue", title: "Cena (liczba, do sortowania)", type: "number" }),
     defineField({
-      name: "priceSeason", title: "Cena sezonowa od 1.04.2027 (tekst, np. od 1 290 zł)", type: "string",
-      description: "Od 1 kwietnia 2027 strona sama pokaże tę cenę zamiast ceny zimowej.",
+      name: "priceSeason", title: "Cena sezonowa od 1.03.2027 (tekst, np. od 1 290 zł)", type: "string",
+      description: "Od 1 marca 2027 strona sama pokaże tę cenę zamiast ceny zimowej.",
     }),
     defineField({ name: "duration", title: "Czas realizacji", type: "string" }),
     defineField({ name: "cycle", title: "Częstotliwość", type: "string" }),
