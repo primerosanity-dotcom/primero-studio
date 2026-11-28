@@ -20,7 +20,16 @@ function toTile(lat: number, lng: number, z: number) {
  * own links over it. The pin sits in the centre unless the parent moves it
  * with the --pin-x / --pin-y CSS variables (e.g. away from an overlay card).
  */
-function TileLayer({ zoom, className }: { zoom: number; className?: string }) {
+function TileLayer({
+  zoom,
+  className,
+  wide = false,
+}: {
+  zoom: number;
+  className?: string;
+  /** 7 tiles across instead of 5, for full-width frames. */
+  wide?: boolean;
+}) {
   const { lat, lng } = COMPANY.geo;
   const p = toTile(lat, lng, zoom);
   const tx = Math.floor(p.x);
@@ -31,7 +40,8 @@ function TileLayer({ zoom, className }: { zoom: number; className?: string }) {
 
   // 5×5 tiles around the pin cover frames up to ~1000×1000 px.
   const tiles: { key: string; src: string; left: number; top: number }[] = [];
-  for (let dx = -2; dx <= 2; dx++) {
+  const spread = wide ? 3 : 2;
+  for (let dx = -spread; dx <= spread; dx++) {
     for (let dy = -2; dy <= 2; dy++) {
       const x = tx + dx;
       const y = ty + dy;
@@ -77,10 +87,13 @@ export function StudioMap({
   className,
   zoom = 13,
   mobileZoom,
+  wide = false,
 }: {
   href?: string;
   className?: string;
   zoom?: number;
+  /** Full-width frame: draw more tiles so the edges are not empty. */
+  wide?: boolean;
   /** Zoom on phones (below lg) — lower shows the whole city. */
   mobileZoom?: number;
 }) {
@@ -90,10 +103,10 @@ export function StudioMap({
         <>
           {/* Hidden layers are not fetched: the tiles are lazy images. */}
           <TileLayer zoom={mobileZoom} className="lg:hidden" />
-          <TileLayer zoom={zoom} className="hidden lg:block" />
+          <TileLayer zoom={zoom} wide={wide} className="hidden lg:block" />
         </>
       ) : (
-        <TileLayer zoom={zoom} />
+        <TileLayer zoom={zoom} wide={wide} />
       )}
 
       {/* Warm tint and soft vignette so the map sits in the wine palette. */}

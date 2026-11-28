@@ -135,101 +135,101 @@ export function Contact({
         <Monogram className="h-[80vh] w-auto" />
       </div>
 
-      <div className="relative z-10 mx-auto grid max-w-[1500px] grid-cols-1 gap-10 px-6 pb-14 pt-28 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:pb-20 lg:pt-40">
-        {/* Left — heading + contacts */}
-        <div className="lg:col-span-7">
-          <Reveal>
-            <SectionLabel index="07">Kontakt</SectionLabel>
-          </Reveal>
+      <div className="relative z-10 mx-auto max-w-[1500px] px-6 pb-14 pt-28 lg:px-12 lg:pb-20 lg:pt-40">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left — heading + contacts */}
+          <div className="lg:col-span-7">
+            <Reveal>
+              <SectionLabel index="07">Kontakt</SectionLabel>
+            </Reveal>
 
-          <Reveal delay={0.05}>
-            <Heading
-              as="h1"
-              variant="elegant"
-              className="mt-8 text-[clamp(2.2rem,5vw,4.5rem)] gold-metallic"
-            >
-              Umów wizytę
-              <br />w Primero Studio.
-            </Heading>
-          </Reveal>
+            <Reveal delay={0.05}>
+              <Heading
+                as="h1"
+                variant="elegant"
+                className="mt-8 text-[clamp(2.2rem,5vw,4.5rem)] gold-metallic"
+              >
+                Umów wizytę
+                <br />w Primero Studio.
+              </Heading>
+            </Reveal>
 
-          <Reveal delay={0.1}>
-            <p className="mt-7 max-w-md font-sans text-base leading-relaxed text-cream/65">
-              Zadbamy o każdy detal. Ty cieszysz się efektem.
-            </p>
-          </Reveal>
+            <Reveal delay={0.1}>
+              <p className="mt-7 max-w-md font-sans text-base leading-relaxed text-cream/65">
+                Zadbamy o każdy detal. Ty cieszysz się efektem.
+              </p>
+            </Reveal>
 
-          {/* Contact timeline */}
-          <ul className="relative mt-8 max-w-md lg:mt-12">
-            <span
-              aria-hidden
-              className="absolute bottom-6 left-[19px] top-6 w-px bg-cream/12"
-            />
-            {contacts.map((c, i) => (
-              <Reveal as="li" key={c.label} delay={0.15 + i * 0.07}>
-                <div className="relative flex items-start gap-5 py-3.5">
-                  <span className="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-cream/15 bg-wine-deep text-gold">
-                    {c.icon}
-                  </span>
-                  <div className="pt-1">
-                    <span className="block font-sans text-[10px] uppercase tracking-[0.32em] text-cream/45">
-                      {c.label}
+            {/* Contacts — two columns instead of one long list */}
+            <ul className="mt-10 grid grid-cols-1 gap-x-10 gap-y-2 border-t border-cream/10 pt-6 sm:grid-cols-2 lg:mt-14">
+              {contacts.map((c, i) => (
+                <Reveal as="li" key={c.label} delay={0.15 + i * 0.05}>
+                  <div className="flex items-start gap-4 py-3.5">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-cream/15 bg-wine-deep text-gold">
+                      {c.icon}
                     </span>
-                    {c.href ? (
-                      <a
-                        href={c.href}
-                        target={c.external ? "_blank" : undefined}
-                        rel={c.external ? "noreferrer" : undefined}
-                        className="mt-1.5 block space-y-0.5 text-cream/85 transition-colors hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
-                      >
-                        {c.lines.map((line) => (
-                          <span
-                            key={line}
-                            className="block font-sans text-sm sm:text-base"
-                          >
-                            {line}
-                          </span>
-                        ))}
-                      </a>
-                    ) : (
-                      <div className="mt-1.5 space-y-0.5">
-                        {c.lines.map((line) => (
-                          <p
-                            key={line}
-                            className="font-sans text-sm text-cream/85 sm:text-base"
-                          >
-                            {line}
-                          </p>
-                        ))}
-                      </div>
-                    )}
+                    <div className="min-w-0 pt-1">
+                      <span className="block font-sans text-[10px] uppercase tracking-[0.32em] text-cream/45">
+                        {c.label}
+                      </span>
+                      {c.href ? (
+                        <a
+                          href={c.href}
+                          target={c.external ? "_blank" : undefined}
+                          rel={c.external ? "noreferrer" : undefined}
+                          className="mt-1.5 block space-y-0.5 text-cream/85 transition-colors hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+                        >
+                          {c.lines.map((line) => (
+                            <span
+                              key={line}
+                              className="block break-words font-sans text-sm sm:text-base"
+                            >
+                              {line}
+                            </span>
+                          ))}
+                        </a>
+                      ) : (
+                        <div className="mt-1.5 space-y-0.5">
+                          {c.lines.map((line) => (
+                            <p
+                              key={line}
+                              className="font-sans text-sm text-cream/85 sm:text-base"
+                            >
+                              {line}
+                            </p>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   </div>
-                </div>
-              </Reveal>
-            ))}
-          </ul>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
 
-          {contact.mapsUrl && (
-            <Reveal delay={0.5}>
-              <StudioMap
-                href={contact.mapsUrl}
-                zoom={12}
-                mobileZoom={11}
-                className="mt-6 h-56 max-w-md rounded-xl border border-cream/10 transition-colors duration-500 hover:border-champagne/50"
+          {/* Right — lead form, level with the heading */}
+          <div className="lg:col-span-5">
+            <Reveal delay={0.15}>
+              <LeadForm
+                deliveryEnabled={contact.leadDeliveryEnabled}
+                fallbackUrl={contact.whatsappUrl ?? contact.instagramUrl}
               />
             </Reveal>
-          )}
+          </div>
         </div>
 
-        {/* Right — lead form */}
-        <div className="lg:col-span-5 lg:col-start-8">
-          <Reveal delay={0.15} className="lg:sticky lg:top-24">
-            <LeadForm
-              deliveryEnabled={contact.leadDeliveryEnabled}
-              fallbackUrl={contact.whatsappUrl ?? contact.instagramUrl}
+        {/* Map — full width under both columns, no empty gap beside the form */}
+        {contact.mapsUrl && (
+          <Reveal delay={0.2}>
+            <StudioMap
+              href={contact.mapsUrl}
+              zoom={13}
+              mobileZoom={12}
+              wide
+              className="mt-12 h-64 w-full rounded-2xl border border-cream/10 transition-colors duration-500 hover:border-champagne/50 sm:h-72 lg:mt-16"
             />
           </Reveal>
-        </div>
+        )}
       </div>
     </section>
   );
