@@ -75,12 +75,12 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
 
   polerowanie: {
     h1: "Polerowanie lakieru w Łodzi",
-    metaTitle: "Polerowanie lakieru Łódź — korekta lakieru",
+    metaTitle: "Polerowanie lakieru Łódź — polerka i korekta",
     metaDescription:
       "Polerowanie i korekta lakieru w Łodzi — usuwamy zmatowienia, swirle i drobne rysy, przywracając głębię koloru i połysk.",
     intro: [
       "Z czasem każdy lakier matowieje: myjnie automatyczne, piasek i niewłaściwe mycie zostawiają na nim siatkę drobnych rys (swirli), które najlepiej widać w słońcu. Mycie tego nie cofnie — potrzebne jest polerowanie.",
-      "Korekta lakieru polega na maszynowym zebraniu cienkiej warstwy lakieru bezbarwnego razem z rysami. Pracujemy po pełnym myciu i dekontaminacji, element po elemencie.",
+      "Polerka samochodowa, czyli korekta lakieru, polega na maszynowym zebraniu cienkiej warstwy lakieru bezbarwnego razem z rysami. Pracujemy po pełnym myciu i dekontaminacji, element po elemencie.",
       "Polerowanie jednoetapowe usuwa większość drobnych rys i zmatowień. Przy mocniej zniszczonym lakierze lepiej sprawdzi się polerowanie dwuetapowe — doradzimy po obejrzeniu auta.",
     ],
     includes: [
@@ -256,6 +256,111 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
       },
     ],
     related: ["polerowanie-punktowe", "polerowanie", "mycie-detailingowe"],
+  },
+  "polerowanie-reflektorow": {
+    h1: "Polerowanie lamp i regeneracja reflektorów w Łodzi",
+    metaTitle: "Polerowanie lamp i reflektorów Łódź",
+    metaDescription:
+      "Polerowanie lamp i regeneracja reflektorów w Łodzi: usuwamy zmatowienie i zażółcenie kloszy. Reflektory znów są przejrzyste, a światło na drodze lepsze.",
+    intro: [
+      "Plastikowe klosze reflektorów z czasem matowieją i żółkną od słońca, piasku i myjni. Auto wygląda przez to na starsze, a światło na drodze jest słabsze.",
+      "Polerowanie lamp, nazywane też regeneracją reflektorów, polega na zebraniu zniszczonej warstwy klosza i wypolerowaniu go do przejrzystości. Pracujemy maszynowo, a lakier wokół lamp zabezpieczamy taśmą.",
+      "Po polerowaniu reflektory można dodatkowo okleić przezroczystą folią ochronną PPF, która chroni klosze przed odpryskami.",
+    ],
+    includes: [
+      "Oględziny kloszy i ocena stopnia zmatowienia",
+      "Zabezpieczenie lakieru wokół lamp taśmą",
+      "Maszynowe polerowanie kloszy (para reflektorów)",
+      "Kontrola efektu w świetle",
+    ],
+    when: [
+      "Żółte, matowe reflektory",
+      "Słabe światło nocą",
+      "Odświeżenie auta przed sprzedażą",
+      "Po zakupie używanego auta",
+    ],
+    packages: ["auto-do-sprzedazy", "pelny-detailing"],
+    faq: [
+      {
+        q: "Czym różni się polerowanie lamp od regeneracji reflektorów?",
+        a: "To ta sama usługa pod różnymi nazwami. W obu przypadkach usuwamy zmatowioną i pożółkłą warstwę klosza i polerujemy go do przejrzystości.",
+      },
+      {
+        q: "Czy reflektory można zabezpieczyć po polerowaniu?",
+        a: "Tak. Wypolerowane klosze możemy okleić przezroczystą folią ochronną PPF, która przyjmuje na siebie odpryski i drobne rysy.",
+      },
+    ],
+    related: ["folia-ppf", "polerowanie-punktowe", "polerowanie-wnetrza"],
+  },
+  "komora-silnika": {
+    h1: "Mycie silnika i detailing komory silnika w Łodzi",
+    metaTitle: "Mycie silnika Łódź — detailing komory silnika",
+    metaDescription:
+      "Mycie silnika i czyszczenie komory silnika w Łodzi: usuwamy kurz, osady i zabrudzenia olejowe, a plastiki i gumy zabezpieczamy.",
+    intro: [
+      "Komora silnika zbiera kurz, liście, sól i osady z oleju. Brudny silnik trudniej obejrzeć, a przy sprzedaży auta od razu rzuca się w oczy.",
+      "Najpierw osłaniamy wrażliwe elementy, potem czyścimy komorę z kurzu, osadów i zabrudzeń olejowych, a na koniec osuszamy ją i zabezpieczamy plastiki oraz gumy.",
+    ],
+    includes: [
+      "Osłonięcie wrażliwych elementów",
+      "Czyszczenie komory silnika z kurzu i osadów",
+      "Usunięcie zabrudzeń olejowych",
+      "Zabezpieczenie plastików i gum",
+    ],
+    when: [
+      "Przed sprzedażą auta",
+      "Komora silnika brudna po zimie",
+      "Po zakupie używanego auta",
+      "Przy pełnym detailingu auta",
+    ],
+    packages: ["pelny-detailing"],
+    faq: [
+      {
+        q: "Czy mycie silnika jest bezpieczne?",
+        a: "Tak, jeśli robi się je ostrożnie. Osłaniamy wrażliwe elementy, nie kierujemy mocnego strumienia wody na elektronikę i dokładnie osuszamy komorę.",
+      },
+      {
+        q: "Czy usuniecie zabrudzenia z oleju?",
+        a: "Tak, osady i zabrudzenia olejowe usuwamy odpowiednią chemią. Jeśli olej stale się pojawia, warto sprawdzić u mechanika, skąd jest wyciek.",
+      },
+    ],
+    related: ["mycie-detailingowe", "polerowanie-reflektorow", "usuwanie-smoly"],
+  },
+  "folia-ppf": {
+    h1: "Folia ochronna PPF w Łodzi: reflektory, klamki, progi",
+    metaTitle: "Folia ochronna PPF Łódź — reflektory, progi",
+    metaDescription:
+      "Folia ochronna PPF w Łodzi na miejsca, które niszczą się najszybciej: reflektory, wnęki pod klamkami, progi i błyszczące elementy wnętrza.",
+    intro: [
+      "Niektóre miejsca w aucie niszczą się szybciej niż reszta: wnęki pod klamkami rysują paznokcie i klucze, progi ocierają buty, reflektory łapią odpryski, a błyszczące plastiki w kabinie rysują się nawet od ściereczki.",
+      "Na takie elementy kładziemy przezroczystą folię ochronną PPF. Jest praktycznie niewidoczna i przyjmuje na siebie rysy i otarcia, które inaczej trafiłyby w lakier albo plastik.",
+      "Oklejamy wybrane elementy, tam gdzie folia daje najwięcej. Co warto okleić w Twoim aucie, doradzimy przy oględzinach.",
+    ],
+    includes: [
+      "Oczyszczenie i przygotowanie powierzchni",
+      "Docięcie folii do elementu",
+      "Aplikacja folii PPF na wybrane elementy",
+      "Kontrola krawędzi i efektu",
+    ],
+    when: [
+      "Nowe auto, które chcesz chronić od początku",
+      "Wnęki pod klamkami z rysami od paznokci",
+      "Progi ocierane przy wsiadaniu",
+      "Reflektory po polerowaniu",
+      "Błyszczące elementy wnętrza, które łatwo się rysują",
+    ],
+    packages: [],
+    faq: [
+      {
+        q: "Na jakie elementy kładziecie folię PPF?",
+        a: "Najczęściej na reflektory, wnęki pod klamkami, progi i błyszczące elementy wnętrza, na przykład listwy czy konsolę. Przy oględzinach doradzimy, co warto okleić w Twoim aucie.",
+      },
+      {
+        q: "Czy folię widać?",
+        a: "Folia jest przezroczysta i na dobrze przygotowanej powierzchni praktycznie jej nie widać.",
+      },
+    ],
+    related: ["polerowanie-reflektorow", "polerowanie-wnetrza", "powloka-ceramiczna"],
   },
   "polerowanie-wnetrza": {
     h1: "Polerowanie elementów wnętrza w Łodzi",

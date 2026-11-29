@@ -178,6 +178,16 @@ POINT_SERVICES.push({
   image: "/images/uslugi/polerowanie-wnetrza.jpg",
 });
 
+// Protective PPF film on selected elements — added in November 2026.
+POINT_SERVICES.push({
+  id: "folia-ppf",
+  n: String(POINT_SERVICES.length + 1).padStart(2, "0"),
+  title: "Folia ochronna PPF",
+  desc: "Przezroczysta folia ochronna PPF na wybrane elementy: reflektory, wnęki pod klamkami, progi i błyszczące elementy wnętrza.",
+  price: "Wycena indywidualna",
+  duration: "Ustalany po oględzinach",
+});
+
 /**
  * Services removed in the November 2026 price list, mapped to where their old
  * pages now redirect (the nearest service or package).
