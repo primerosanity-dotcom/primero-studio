@@ -4,6 +4,14 @@ import { absoluteUrl } from "@/lib/seo";
 
 type Freq = MetadataRoute.Sitemap[number]["changeFrequency"];
 
+/**
+ * Render on every request. The ISR copy of sitemap.xml was not refreshing in
+ * production (it kept listing 13 realizacje while the site had 30), so Google
+ * never heard about new cars. The Sanity fetches inside keep their own 60 s
+ * cache, so this costs one cheap render per crawl, not one API call.
+ */
+export const revalidate = 0;
+
 /** Static routes, ordered by how much we want Google to weigh them. */
 const STATIC: { path: string; priority: number; freq: Freq }[] = [
   { path: "/", priority: 1, freq: "weekly" },
