@@ -99,7 +99,7 @@ export function servicePageFaq(
   } else if (service.price) {
     items.push({
       q: `Ile kosztuje ${name} w Łodzi?`,
-      a: `Cenę ustalamy indywidualnie, po bezpłatnych oględzinach auta w studiu — zależy od wielkości, liczby i miejsca uszkodzeń.`,
+      a: `Cenę ustalamy indywidualnie, po bezpłatnych oględzinach auta w studiu — zależy od zakresu prac.`,
     });
   }
   if (service.duration && /\d/.test(service.duration)) {

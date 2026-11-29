@@ -25,7 +25,7 @@ export async function generateMetadata({
   const seo = PACKAGE_SEO[slug];
   // Price and time first: Google cuts descriptions around 155 characters.
   const description = clampDescription(
-    seo
+    seo?.description
       ? seo.description.replace("{price}", service.price)
       : `Pakiet ${service.name} w Łodzi — ${service.tagline.toLowerCase()}. Cena ${service.price}, czas: ${service.duration.replace(/^~/, "ok. ")}. ${service.short}`,
   );

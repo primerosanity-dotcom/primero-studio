@@ -9,12 +9,12 @@
 export type PackageSeo = {
   /** <title> without the brand suffix. */
   title: string;
-  /** Meta description; "{price}" is replaced with the package price. */
-  description: string;
-  /** Second line of the H1, under the package name. */
-  h1Line: string;
-  /** Extra section under the package details. */
-  section: { heading: string; paragraphs: string[] };
+  /** Meta description; "{price}" is replaced with the package price. Optional: the default one is built from the package. */
+  description?: string;
+  /** Second line of the H1, under the package name. Optional: default is "<tagline> — pakiet detailingu w Łodzi". */
+  h1Line?: string;
+  /** Extra section under the package details. Optional. */
+  section?: { heading: string; paragraphs: string[] };
 };
 
 export const PACKAGE_SEO: Record<string, PackageSeo> = {
@@ -31,6 +31,17 @@ export const PACKAGE_SEO: Record<string, PackageSeo> = {
         "Cena zależy od wielkości auta i stopnia zabrudzenia, dlatego wyceniamy na miejscu — oględziny i wycena są bezpłatne.",
       ],
     },
+  },
+  "auto-do-sprzedazy": {
+    title: "Przygotowanie auta do sprzedaży Łódź — pakiet",
+  },
+  "ochrona-na-zime": {
+    title: "Ochrona lakieru na zimę Łódź — pakiet",
+    h1Line: "Ochrona lakieru na zimę: twardy wosk i ochrona szyb w Łodzi",
+  },
+  "mycie-wnetrze": {
+    title: "Mycie i sprzątanie auta Łódź — pakiet",
+    h1Line: "Mycie i sprzątanie auta — pakiet detailingu w Łodzi",
   },
 };
 

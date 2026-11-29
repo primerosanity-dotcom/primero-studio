@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getPackages, getPointService, getPointServices } from "@/lib/content";
-import { SERVICE_PAGES } from "@/lib/service-pages";
+import { SERVICE_PAGES, SERVICE_SEO } from "@/lib/service-pages";
 import { REMOVED_SERVICES } from "@/lib/individual-services";
 import { serviceName, servicePageFaq } from "@/lib/faq";
 import { PointServiceDetail } from "@/components/sections/point-service-detail";
@@ -30,7 +30,8 @@ export async function generateMetadata({
   if (!service) return {};
 
   const page = SERVICE_PAGES[slug];
-  const title = page?.metaTitle ?? `${service.title} Łódź`;
+  const title =
+    page?.metaTitle ?? SERVICE_SEO[slug]?.metaTitle ?? `${service.title} Łódź`;
   const description = describe(page?.metaDescription ?? service.desc, service.price);
 
   return {

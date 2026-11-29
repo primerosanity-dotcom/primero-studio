@@ -251,7 +251,7 @@ export async function ServiceDetail({
           </div>
         </Reveal>
 
-        {seo && (
+        {seo?.section && (
           <Reveal>
             <div className="mt-6 rounded-2xl border border-cream/10 bg-wine/30 p-7 sm:p-9">
               <h2 className="font-display text-2xl font-semibold text-cream sm:text-3xl">

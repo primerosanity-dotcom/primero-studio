@@ -158,8 +158,8 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
   },
 
   "twardy-wosk": {
-    h1: "Woskowanie auta w Łodzi",
-    metaTitle: "Woskowanie auta Łódź — twardy wosk na lakier",
+    h1: "Woskowanie samochodu w Łodzi",
+    metaTitle: "Woskowanie samochodu Łódź — twardy wosk",
     metaDescription:
       "Twardy wosk na lakier w Łodzi — głęboki połysk, efekt hydrofobowy i ochrona przed warunkami zewnętrznymi. Nakładany po dekontaminacji.",
     intro: [
@@ -188,10 +188,10 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
   },
 
   antideszcz: {
-    h1: "Powłoka antydeszcz w Łodzi",
-    metaTitle: "Powłoka antydeszcz na szybę Łódź",
+    h1: "Niewidzialna wycieraczka (antydeszcz) w Łodzi",
+    metaTitle: "Niewidzialna wycieraczka Łódź — antydeszcz",
     metaDescription:
-      "Hydrofobowa powłoka antydeszcz na przednią szybę w Łodzi — woda spływa z szyby podczas jazdy, a widoczność w deszczu jest wyraźnie lepsza.",
+      "Niewidzialna wycieraczka, czyli hydrofobowa powłoka antydeszcz na przednią szybę w Łodzi — woda spływa z szyby podczas jazdy, a widoczność w deszczu jest wyraźnie lepsza.",
     intro: [
       "Powłoka antydeszcz, nazywana „niewidzialną wycieraczką”, to hydrofobowa warstwa na szybę. Woda nie rozlewa się po szkle, tylko zbiera w krople, które podczas jazdy zdmuchuje pęd powietrza.",
       "W deszczu widzisz wyraźniej, rzadziej używasz wycieraczek, a zimą łatwiej usunąć z szyby lód i szron. Powłokę nakładamy na dokładnie oczyszczone szkło.",
@@ -327,7 +327,7 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
     related: ["mycie-detailingowe", "polerowanie-reflektorow", "usuwanie-smoly"],
   },
   "folia-ppf": {
-    h1: "Folia ochronna PPF w Łodzi: reflektory, klamki, progi",
+    h1: "Folia ochronna PPF na reflektory, klamki i progi w Łodzi",
     metaTitle: "Folia ochronna PPF Łódź — reflektory, progi",
     metaDescription:
       "Folia ochronna PPF w Łodzi na miejsca, które niszczą się najszybciej: reflektory, wnęki pod klamkami, progi i błyszczące elementy wnętrza.",
@@ -363,12 +363,12 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
     related: ["polerowanie-reflektorow", "polerowanie-wnetrza", "powloka-ceramiczna"],
   },
   "polerowanie-wnetrza": {
-    h1: "Polerowanie elementów wnętrza w Łodzi",
-    metaTitle: "Polerowanie elementów wnętrza Łódź",
+    h1: "Polerowanie piano black i elementów wnętrza w Łodzi",
+    metaTitle: "Polerowanie piano black i wnętrza Łódź",
     metaDescription:
-      "Polerowanie błyszczących elementów wnętrza w Łodzi: listwy drzwi, konsola i ramki ekranu. Usuwamy rysy i przywracamy połysk.",
+      "Polerowanie piano black i błyszczących elementów wnętrza w Łodzi: listwy drzwi, konsola i ramki ekranu. Usuwamy rysy i przywracamy połysk.",
     intro: [
-      "Błyszczące plastiki w kabinie — listwy drzwi, konsola środkowa i ramki ekranu — rysują się od kluczy, pierścionków, a nawet od zwykłej ściereczki. Po kilku latach zamiast lustrzanej czerni widać siatkę rys i zmatowienia.",
+      "Błyszczące plastiki w kabinie (piano black) — listwy drzwi, konsola środkowa i ramki ekranu — rysują się od kluczy, pierścionków, a nawet od zwykłej ściereczki. Po kilku latach zamiast lustrzanej czerni widać siatkę rys i zmatowienia.",
       "Polerujemy te elementy maszynowo, delikatnymi padami i pastami do tworzyw, na niskich obrotach, żeby nie przegrzać plastiku. Rysy znikają, a powierzchnia znów wygląda jak w nowym aucie.",
     ],
     includes: [
@@ -402,5 +402,33 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
       },
     ],
     related: ["impregnacja-skory", "pranie-podsufitki", "polerowanie-reflektorow"],
+  },
+};
+
+/**
+ * Search names for services that have no full landing copy above: only the
+ * <title> and the H1 change, the price-list name in Sanity stays as it is.
+ * Each H1 ends with "w Łodzi" (the page builds "… w pakiecie" from it).
+ */
+export const SERVICE_SEO: Record<string, { h1: string; metaTitle: string }> = {
+  "ceramika-felgi": {
+    h1: "Zabezpieczenie felg powłoką ceramiczną w Łodzi",
+    metaTitle: "Zabezpieczenie felg Łódź — ceramika na felgi",
+  },
+  "pranie-podsufitki": {
+    h1: "Pranie i czyszczenie podsufitki w Łodzi",
+    metaTitle: "Pranie i czyszczenie podsufitki Łódź",
+  },
+  "usuwanie-smoly": {
+    h1: "Usuwanie smoły i dekontaminacja lakieru w Łodzi",
+    metaTitle: "Usuwanie smoły i dekontaminacja lakieru Łódź",
+  },
+  "polerowanie-punktowe": {
+    h1: "Usuwanie rys z lakieru — polerowanie punktowe w Łodzi",
+    metaTitle: "Usuwanie rys z lakieru Łódź",
+  },
+  "polerowanie-dwuetapowe": {
+    h1: "Korekta lakieru — polerowanie dwuetapowe w Łodzi",
+    metaTitle: "Korekta lakieru Łódź — polerowanie dwuetapowe",
   },
 };

@@ -7,7 +7,7 @@ import { ArrowButton } from "@/components/ui/arrow-button";
 import { Reveal } from "@/components/reveal";
 import type { PointService } from "@/lib/individual-services";
 import type { Service } from "@/lib/services";
-import type { ServicePage } from "@/lib/service-pages";
+import { SERVICE_SEO, type ServicePage } from "@/lib/service-pages";
 
 function Check() {
   return (
@@ -73,7 +73,7 @@ export function PointServiceDetail({
   packages: Service[];
   related: PointService[];
 }) {
-  const h1 = page?.h1 ?? `${service.title} w Łodzi`;
+  const h1 = page?.h1 ?? SERVICE_SEO[service.id]?.h1 ?? `${service.title} w Łodzi`;
   const intro = page?.intro ?? [service.desc];
 
   const meta = [
