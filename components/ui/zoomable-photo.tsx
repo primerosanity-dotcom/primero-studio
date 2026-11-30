@@ -52,14 +52,6 @@ export function ZoomablePhoto({
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-cream/40 via-transparent to-transparent"
         />
-        <span
-          aria-hidden
-          className="pointer-events-none absolute bottom-4 right-4 grid h-10 w-10 place-items-center rounded-full border border-cream/40 bg-ink/35 text-cream backdrop-blur-sm transition-colors duration-300 group-hover:border-gold group-hover:text-gold"
-        >
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-            <path d="M6 1H1v5M10 1h5v5M6 15H1v-5M10 15h5v-5" />
-          </svg>
-        </span>
       </button>
 
       <Lightbox
