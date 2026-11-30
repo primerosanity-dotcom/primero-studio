@@ -3,23 +3,19 @@
 import { useState } from "react";
 import { getImageProps } from "next/image";
 import Link from "next/link";
-import { motion } from "motion/react";
 import { Heading } from "@/components/ui/heading";
 import { ArrowButton } from "@/components/ui/arrow-button";
 import { ScrollCue } from "@/components/ui/scroll-cue";
 import { BookingModal } from "@/components/booking-modal";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
-
-const rise = {
-  hidden: { y: 30, opacity: 0, filter: "blur(6px)" },
-  show: (i = 0) => ({
-    y: 0,
-    opacity: 1,
-    filter: "blur(0px)",
-    transition: { duration: 0.95, delay: 0.35 + i * 0.12, ease: EASE },
-  }),
-};
+/**
+ * Entrance animations are plain CSS (globals.css: hero-rise / hero-fade /
+ * hero-zoom), not JS variants. With JS-driven variants the heading and the
+ * lead paragraph sat at opacity 0 until hydration, so on a phone the LCP text
+ * appeared ~3 s late. CSS starts on first paint, and the LCP elements (H1,
+ * paragraph, photo) only move — they are never hidden.
+ */
+const delay = (i: number) => ({ "--d": `${0.1 + i * 0.08}s` }) as React.CSSProperties;
 
 const KEYWORDS = ["Polerowanie", "Ceramika", "Wosk", "Pranie tapicerki", "PDR"];
 
@@ -56,12 +52,7 @@ export function Hero({
       className="relative min-h-[100dvh] overflow-hidden bg-wine-deep text-cream"
     >
       {/* ── Full-bleed background photo (art-directed) ─────── */}
-      <motion.div
-        initial={{ scale: 1.08, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 1.6, ease: EASE }}
-        className="absolute inset-0"
-      >
+      <div className="hero-zoom absolute inset-0">
         {/* Landscape crop from 640px up, dedicated portrait crop below. */}
         <picture>
           <source media="(min-width: 640px)" srcSet={desktopSet} sizes="100vw" />
@@ -74,7 +65,7 @@ export function Hero({
             className="object-cover object-[center_top] sm:object-center"
           />
         </picture>
-      </motion.div>
+      </div>
 
       {/* Readability scrims: darken the left (text) and the bottom */}
       <div
@@ -96,60 +87,42 @@ export function Hero({
           >
             {/* The search phrase rides in the H1 as a quiet eyebrow, so the
                 display line can stay a slogan. */}
-            <motion.span
-              custom={0}
-              variants={rise}
-              initial="hidden"
-              animate="show"
-              className="mb-6 block font-sans text-[11px] font-medium tracking-[0.34em] text-champagne/90"
+            <span
+              style={delay(0)}
+              className="hero-rise mb-6 block font-sans text-[11px] font-medium tracking-[0.34em] text-champagne/90"
             >
               Auto detailing · Łódź
-            </motion.span>
-            <motion.span
-              custom={1}
-              variants={rise}
-              initial="hidden"
-              animate="show"
-              className="gold-metallic block whitespace-nowrap"
+            </span>
+            <span
+              style={delay(1)}
+              className="hero-rise gold-metallic block whitespace-nowrap"
             >
               Pielęgnacja aut
-            </motion.span>
-            <motion.span
-              custom={2}
-              variants={rise}
-              initial="hidden"
-              animate="show"
-              className="gold-metallic block whitespace-nowrap"
+            </span>
+            <span
+              style={delay(2)}
+              className="hero-rise gold-metallic block whitespace-nowrap"
             >
               w każdym detalu.
-            </motion.span>
+            </span>
           </Heading>
 
-          <motion.div
-            custom={3}
-            variants={rise}
-            initial="hidden"
-            animate="show"
-            className="mt-8 h-px w-14 bg-champagne/60"
+          <div
+            style={delay(3)}
+            className="hero-fade mt-8 h-px w-14 bg-champagne/60"
           />
 
-          <motion.p
-            custom={4}
-            variants={rise}
-            initial="hidden"
-            animate="show"
-            className="mt-7 max-w-sm font-sans text-base leading-relaxed text-cream/75"
+          <p
+            style={delay(4)}
+            className="hero-rise mt-7 max-w-sm font-sans text-base leading-relaxed text-cream/75"
           >
             Polerowanie lakieru, powłoki ceramiczne, wosk i pranie tapicerki
             w&nbsp;Łodzi. Bezpłatna wycena na miejscu.
-          </motion.p>
+          </p>
 
-          <motion.div
-            custom={5}
-            variants={rise}
-            initial="hidden"
-            animate="show"
-            className="mt-10"
+          <div
+            style={delay(5)}
+            className="hero-fade mt-10"
           >
             <ArrowButton
               href="/kontakt"
@@ -163,17 +136,15 @@ export function Hero({
             >
               Umów wizytę
             </ArrowButton>
-          </motion.div>
+          </div>
         </div>
       </div>
 
       {/* ── Bottom: counter · scroll, then keyword strip ── */}
       <div className="absolute inset-x-0 bottom-0 z-10">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1 }}
-          className="mx-auto grid max-w-[1500px] grid-cols-[1fr_auto_1fr] items-center px-6 pb-5 lg:px-12"
+        <div
+          style={{ "--d": "0.6s" } as React.CSSProperties}
+          className="hero-fade mx-auto grid max-w-[1500px] grid-cols-[1fr_auto_1fr] items-center px-6 pb-5 lg:px-12"
         >
           <div className="flex items-center gap-6">
             <span className="font-sans text-[11px] tracking-[0.3em] text-cream/60">
@@ -189,13 +160,11 @@ export function Hero({
             <ScrollCue label="Scroll" />
           </Link>
           <span aria-hidden />
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1.15 }}
-          className="border-t border-cream/10"
+        <div
+          style={{ "--d": "0.7s" } as React.CSSProperties}
+          className="hero-fade border-t border-cream/10"
         >
           <div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-center gap-x-6 gap-y-2 px-6 py-4 font-sans text-[10px] uppercase tracking-[0.3em] text-cream/55 lg:px-12">
             {KEYWORDS.map((k, i) => (
@@ -205,7 +174,7 @@ export function Hero({
               </span>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
 
       <BookingModal

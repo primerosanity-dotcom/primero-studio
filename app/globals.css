@@ -101,6 +101,50 @@
   }
 }
 
+/* ── Hero entrance (CSS, starts on first paint) ────────── */
+/* LCP-safe: hero-rise and hero-zoom only move the element, they never hide
+   it; hero-fade is for small decorative bits only. */
+@keyframes hero-rise {
+  from {
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: none;
+  }
+}
+.hero-rise {
+  animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both;
+}
+.hero-fade {
+  animation: hero-fade 0.9s ease var(--d, 0s) both;
+}
+.hero-zoom {
+  animation: hero-zoom 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise,
+  .hero-fade,
+  .hero-zoom {
+    animation: none;
+  }
+}
+
 /* ── Scroll cue chevron ────────────────────────────────── */
 @keyframes cue-bounce {
   0%,
