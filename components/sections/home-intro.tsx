@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SectionLabel } from "@/components/ui/section-label";
 import { Heading } from "@/components/ui/heading";
 import { MediaSlot } from "@/components/ui/media-slot";
+import { ZoomablePhoto } from "@/components/ui/zoomable-photo";
 import { Reveal } from "@/components/reveal";
 import { getSettings } from "@/lib/content";
 
@@ -50,13 +51,20 @@ export async function HomeIntro() {
           {/* Right — studio photo */}
           <div className="lg:col-span-6">
             <Reveal delay={0.15}>
-              <MediaSlot
-                src={aboutImage}
-                alt="Wnętrze studia Primero — hala detailingowa"
-                tone="light"
-                sizes="(max-width: 1024px) 100vw, 45vw"
-                className="aspect-[4/3] w-full rounded-2xl"
-              />
+              {aboutImage ? (
+                <ZoomablePhoto
+                  src={aboutImage}
+                  alt="Wnętrze studia Primero — hala detailingowa"
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                  className="aspect-[4/3] w-full rounded-2xl"
+                />
+              ) : (
+                <MediaSlot
+                  alt="Wnętrze studia Primero — hala detailingowa"
+                  tone="light"
+                  className="aspect-[4/3] w-full rounded-2xl"
+                />
+              )}
             </Reveal>
           </div>
         </div>

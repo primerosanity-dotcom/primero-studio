@@ -22,9 +22,7 @@ export function Gallery({
   alt: string;
 }) {
   const [openAt, setOpenAt] = useState<number | null>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
   const openerRef = useRef<HTMLButtonElement | null>(null);
-  const lenis = useLenis();
 
   const close = useCallback(() => {
     setOpenAt(null);
@@ -39,33 +37,7 @@ export function Gallery({
     [images.length],
   );
 
-  useEffect(() => {
-    if (openAt === null) return;
-
-    if (lenis) lenis.stop();
-    else document.documentElement.style.overflow = "hidden";
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-      else if (e.key === "ArrowRight") step(1);
-      else if (e.key === "ArrowLeft") step(-1);
-    };
-    document.addEventListener("keydown", onKey);
-    const raf = requestAnimationFrame(() => closeRef.current?.focus());
-
-    return () => {
-      if (lenis) lenis.start();
-      else document.documentElement.style.overflow = "";
-      document.removeEventListener("keydown", onKey);
-      cancelAnimationFrame(raf);
-    };
-  }, [openAt, close, step, lenis]);
-
   if (images.length === 0) return null;
-
-  // AnimatePresence stays mounted inside the portal so the exit fade plays;
-  // during SSR there is no document, and both sides render nothing.
-  const portalTarget = typeof document === "undefined" ? null : document.body;
 
   return (
     <>
@@ -92,6 +64,66 @@ export function Gallery({
         ))}
       </div>
 
+      <Lightbox
+        images={images}
+        alt={alt}
+        openAt={openAt}
+        onClose={close}
+        onStep={step}
+      />
+    </>
+  );
+}
+
+/**
+ * Full-screen photo viewer shared by the gallery and single zoomable photos.
+ * Arrow keys / swipe page through `images`; Escape, the close button and a
+ * click on the backdrop call `onClose`.
+ */
+export function Lightbox({
+  images,
+  alt,
+  openAt,
+  onClose: close,
+  onStep: step,
+}: {
+  images: string[];
+  alt: string;
+  openAt: number | null;
+  onClose: () => void;
+  onStep: (delta: number) => void;
+}) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const lenis = useLenis();
+
+  useEffect(() => {
+    if (openAt === null) return;
+
+    if (lenis) lenis.stop();
+    else document.documentElement.style.overflow = "hidden";
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowRight") step(1);
+      else if (e.key === "ArrowLeft") step(-1);
+    };
+    document.addEventListener("keydown", onKey);
+    const raf = requestAnimationFrame(() => closeRef.current?.focus());
+
+    return () => {
+      if (lenis) lenis.start();
+      else document.documentElement.style.overflow = "";
+      document.removeEventListener("keydown", onKey);
+      cancelAnimationFrame(raf);
+    };
+  }, [openAt, close, step, lenis]);
+
+  // AnimatePresence stays mounted inside the portal so the exit fade plays;
+  // during SSR there is no document, and both sides render nothing.
+  const portalTarget = typeof document === "undefined" ? null : document.body;
+
+  return (
+    <>
       {portalTarget &&
         createPortal(
           <AnimatePresence>
@@ -135,7 +167,9 @@ export function Gallery({
               >
                 <Image
                   src={images[openAt]}
-                  alt={`${alt} — zdjęcie ${openAt + 1}`}
+                  alt={
+                    images.length > 1 ? `${alt} — zdjęcie ${openAt + 1}` : alt
+                  }
                   fill
                   sizes="100vw"
                   quality={90}
@@ -146,9 +180,11 @@ export function Gallery({
               </motion.div>
             </div>
 
-            <span className="pointer-events-none absolute inset-x-0 bottom-10 z-20 block text-center font-sans text-[11px] uppercase tracking-[0.28em] text-cream/60 sm:bottom-5">
-              {openAt + 1} / {images.length}
-            </span>
+            {images.length > 1 && (
+              <span className="pointer-events-none absolute inset-x-0 bottom-10 z-20 block text-center font-sans text-[11px] uppercase tracking-[0.28em] text-cream/60 sm:bottom-5">
+                {openAt + 1} / {images.length}
+              </span>
+            )}
 
             <button
               ref={closeRef}
