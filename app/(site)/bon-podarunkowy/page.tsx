@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { getPackages, getSettings } from "@/lib/content";
 import { LeadSection } from "@/components/sections/lead-section";
@@ -19,6 +18,7 @@ import {
   Steps,
 } from "@/components/sections/landing-blocks";
 import { displayHours } from "@/lib/display";
+import { VoucherFlip } from "@/components/voucher-flip";
 import {
   VOUCHER_BACK_IMAGE,
   VOUCHER_BUY_STEPS,
@@ -137,16 +137,12 @@ export default async function VoucherPage() {
             </div>
 
             <Reveal delay={0.15}>
-              <div className="relative aspect-[1241/585] w-full overflow-hidden rounded-2xl shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)]">
-                <Image
-                  src={VOUCHER_IMAGE}
-                  alt="Bon podarunkowy Primero.Studio — Podaruj autu nowy blask"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 45vw"
-                  className="object-cover"
-                />
-              </div>
+              <VoucherFlip
+                front={VOUCHER_IMAGE}
+                back={VOUCHER_BACK_IMAGE}
+                frontAlt="Bon podarunkowy Primero.Studio — Podaruj autu nowy blask"
+                backAlt="Tył bonu podarunkowego: wartość, od, dla, numer bonu, termin ważności i instrukcja realizacji"
+              />
             </Reveal>
           </div>
 
@@ -194,24 +190,13 @@ export default async function VoucherPage() {
             <Steps steps={VOUCHER_USE_STEPS} />
           </Panel>
 
-          <div className="mt-6 grid grid-cols-1 items-center gap-6 lg:grid-cols-[1fr_1fr]">
-            <Reveal>
+          <Reveal>
+            <div className="mt-6">
               <InfoCard label="Warunki bonu">
                 <CheckList items={VOUCHER_TERMS} />
               </InfoCard>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <div className="relative aspect-[1241/585] w-full overflow-hidden rounded-2xl">
-                <Image
-                  src={VOUCHER_BACK_IMAGE}
-                  alt="Tył bonu podarunkowego: wartość, od, dla, numer bonu, termin ważności i instrukcja realizacji"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 45vw"
-                  className="object-cover"
-                />
-              </div>
-            </Reveal>
-          </div>
+            </div>
+          </Reveal>
 
           <RelatedLinks
             label="Pomysły na prezent — pakiety"
