@@ -17,10 +17,11 @@ const LINKS = [
   { n: "02", label: "O nas", href: "/o-nas" },
   { n: "03", label: "Usługi", href: "/uslugi" },
   { n: "04", label: "Pakiety", href: "/pakiety" },
-  { n: "05", label: "Realizacje", href: "/realizacje" },
-  { n: "06", label: "Opinie", href: "/opinie" },
-  { n: "07", label: "FAQ", href: "/#faq" },
-  { n: "08", label: "Kontakt", href: "/kontakt" },
+  { n: "05", label: "Bon podarunkowy", href: "/bon-podarunkowy" },
+  { n: "06", label: "Realizacje", href: "/realizacje" },
+  { n: "07", label: "Opinie", href: "/opinie" },
+  { n: "08", label: "FAQ", href: "/#faq" },
+  { n: "09", label: "Kontakt", href: "/kontakt" },
 ];
 
 // Official brand glyphs (Simple Icons), filled with the current text colour.
