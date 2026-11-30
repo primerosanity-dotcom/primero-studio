@@ -18,6 +18,10 @@ type Touch = {
   source: string;
   medium?: string;
   campaign?: string;
+  /** utm_content — in Google Ads: the service / ad group (e.g. "pranie-wnetrza"). */
+  content?: string;
+  /** utm_term — in Google Ads: the keyword that showed the ad. */
+  term?: string;
   landing: string;
   at: number;
 };
@@ -41,6 +45,8 @@ function currentTouch(): Touch | null {
       source: utmSource,
       medium: params.get("utm_medium")?.trim().toLowerCase() || undefined,
       campaign: params.get("utm_campaign")?.trim().toLowerCase() || undefined,
+      content: params.get("utm_content")?.trim().toLowerCase() || undefined,
+      term: params.get("utm_term")?.trim().toLowerCase() || undefined,
       landing,
       at,
     };
@@ -81,6 +87,20 @@ function stored(): Touch | null {
   }
 }
 
+/**
+ * Campaign, service and keyword of a paid click, e.g.
+ * " (kampania: uslugi · usługa: pranie-wnetrza · fraza: pranie tapicerki łódź)".
+ * Google Ads fills them from the ad group's final URL suffix.
+ */
+function adDetails(t: Touch): string {
+  const parts = [
+    t.campaign && `kampania: ${t.campaign}`,
+    t.content && `usługa: ${t.content}`,
+    t.term && !t.term.startsWith("{") && `fraza: ${t.term}`,
+  ].filter(Boolean);
+  return parts.length ? ` (${parts.join(" · ")})` : "";
+}
+
 function label(t: Touch): string {
   const s = t.source;
   const m = t.medium ?? "";
@@ -90,12 +110,14 @@ function label(t: Touch): string {
   if (s === "google" && c.startsWith("gbp")) {
     return c === "gbp" ? "Google Maps — profil firmy" : `Google Maps — profil firmy (${c})`;
   }
-  if (s === "google" && paid) return "Google Ads";
+  if (s === "google" && paid) return `Google Ads${adDetails(t)}`;
   if (/(^|\.)google\./.test(s) || s === "google") return "Google — wyszukiwarka";
   if (/bing\.|duckduckgo|yahoo/.test(s)) return `Wyszukiwarka (${s})`;
-  if (/instagram|^ig$/.test(s)) return paid ? "Instagram — reklama" : "Instagram";
+  if (/instagram|^ig$/.test(s)) {
+    return paid ? `Instagram — reklama${adDetails(t)}` : "Instagram";
+  }
   if (/facebook|^fb$|fb\.com|messenger/.test(s)) {
-    return paid ? "Facebook — reklama" : "Facebook";
+    return paid ? `Facebook — reklama${adDetails(t)}` : "Facebook";
   }
   if (/booksy/.test(s)) return "Booksy";
   if (m === "referral") return `Strona: ${s}`;

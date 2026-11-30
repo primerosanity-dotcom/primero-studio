@@ -142,7 +142,7 @@ export async function POST(request: Request) {
   const phone = text(body.phone, 30);
   const service = text(body.service, 30);
   const details = text(body.details, 1000);
-  const source = text(body.source, 200);
+  const source = text(body.source, 300);
 
   if (name.length < 2 || !validPhone(phone)) {
     return Response.json(
