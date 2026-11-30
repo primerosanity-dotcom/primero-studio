@@ -8,6 +8,7 @@ import type { FaqItem } from "./faq";
  */
 
 export const NEW_CAR_SLUG = "ochrona-nowego-auta";
+export const NEW_CAR_IMAGE = "/images/pakiety/nowe-auto.jpg";
 
 export type NewCarVariant = {
   /** e.g. "Ceramika 3 lata" */

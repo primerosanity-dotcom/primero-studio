@@ -24,6 +24,7 @@ import {
   NEW_CAR_DURATION,
   NEW_CAR_EFFECT,
   NEW_CAR_FAQ,
+  NEW_CAR_IMAGE,
   NEW_CAR_PRICE_FROM,
   NEW_CAR_PROBLEM,
   NEW_CAR_SLUG,
@@ -49,6 +50,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: PATH,
     type: "article",
+    images: [NEW_CAR_IMAGE],
   },
 };
 
@@ -58,8 +60,8 @@ export default async function NewCarPage() {
     getPackages(),
     getSettings(),
   ]);
-  // Photo stays managed in Sanity (the package entry).
-  const image = pkg?.image || undefined;
+  // Own photo: a new car with a gift bow in the studio.
+  const image = NEW_CAR_IMAGE;
   const others = all.filter((s) => s.slug !== NEW_CAR_SLUG);
   const fallbackUrl = contact.whatsappUrl ?? contact.instagramUrl;
 
