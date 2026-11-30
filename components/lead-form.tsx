@@ -20,6 +20,7 @@ const SERVICE_OPTIONS = [
     value: p.prefill,
     label: p.name,
   })),
+  { value: "bon-podarunkowy", label: "Bon podarunkowy" },
   { value: "inne", label: "Konsultacja / nie wiem" },
 ];
 

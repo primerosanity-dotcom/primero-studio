@@ -9,6 +9,7 @@ const NAV = [
   { label: "O nas", href: "/o-nas" },
   { label: "Usługi", href: "/uslugi" },
   { label: "Pakiety", href: "/pakiety" },
+  { label: "Bon podarunkowy", href: "/bon-podarunkowy" },
   { label: "Realizacje", href: "/realizacje" },
   { label: "Opinie", href: "/opinie" },
   { label: "Kontakt", href: "/kontakt" },

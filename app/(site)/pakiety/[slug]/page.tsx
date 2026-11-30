@@ -9,9 +9,13 @@ import { breadcrumbSchema, OG_SHARED, serviceSchema } from "@/lib/seo";
 import { packageFaq } from "@/lib/faq";
 import { Faq } from "@/components/sections/faq";
 import { clampDescription, PACKAGE_SEO } from "@/lib/package-seo";
+import { NEW_CAR_SLUG } from "@/lib/new-car";
 
 export async function generateStaticParams() {
-  return (await getPackages()).map((s) => ({ slug: s.slug }));
+  // "Ochrona nowego auta" has its own page (pakiety/ochrona-nowego-auta).
+  return (await getPackages())
+    .filter((s) => s.slug !== NEW_CAR_SLUG)
+    .map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({

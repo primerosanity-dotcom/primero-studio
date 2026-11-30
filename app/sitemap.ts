@@ -19,6 +19,7 @@ const STATIC: { path: string; priority: number; freq: Freq }[] = [
   { path: "/pakiety", priority: 0.9, freq: "monthly" },
   { path: "/realizacje", priority: 0.8, freq: "weekly" },
   { path: "/kontakt", priority: 0.8, freq: "yearly" },
+  { path: "/bon-podarunkowy", priority: 0.7, freq: "monthly" },
   { path: "/o-nas", priority: 0.6, freq: "yearly" },
   { path: "/opinie", priority: 0.6, freq: "monthly" },
   { path: "/polityka-prywatnosci", priority: 0.2, freq: "yearly" },

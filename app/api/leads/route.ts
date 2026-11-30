@@ -9,6 +9,7 @@ const SERVICE_LABELS: Record<string, string> = {
   ),
   ...Object.fromEntries(PACKAGES.map((s) => [s.prefill, s.name])),
   "promocja-otwarcia": "Polerowanie + ceramika 1 rok",
+  "bon-podarunkowy": "Bon podarunkowy",
   inne: "Konsultacja / nie wiem",
 };
 const VALID_SERVICES = new Set(Object.keys(SERVICE_LABELS));

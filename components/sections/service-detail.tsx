@@ -10,7 +10,7 @@ import { getPackages } from "@/lib/content";
 import { isWinterPricing, WINTER_NOTE } from "@/lib/pricing";
 import type { PackageSeo } from "@/lib/package-seo";
 
-function Check() {
+export function Check() {
   return (
     <svg
       viewBox="0 0 16 16"
@@ -46,7 +46,7 @@ function serviceHref(item: string): string | null {
   return SERVICE_LINKS.find(([re]) => re.test(item))?.[1] ?? null;
 }
 
-function InfoCard({
+export function InfoCard({
   label,
   children,
 }: {
