@@ -1,4 +1,5 @@
 import type { FaqItem } from "./faq";
+import type { Service } from "./services";
 
 /**
  * "Ochrona nowego auta" — ceramic protection for a car straight from the
@@ -106,3 +107,22 @@ export const NEW_CAR_FAQ: FaqItem[] = [
     a: "Pierwsze mycie — najwcześniej po 7 dniach, a powłoka utwardza się całkowicie w 2–3 tygodnie. Gwarancja wymaga przeglądu w studiu co 6 miesięcy i mycia bez myjni ze szczotkami.",
   },
 ];
+
+/** The package card (on /pakiety, home, related links) for this package. */
+export function newCarPackage(base: Service): Service {
+  return {
+    ...base,
+    tagline: "Ceramika dla auta prosto z salonu",
+    short:
+      "Jednoetapowe polerowanie, ceramika na 3, 4 lub 5 lat i antydeszcz — gotowe w 24 godziny.",
+    price: NEW_CAR_PRICE_FROM,
+    priceValue: 1400,
+    priceSeason: undefined,
+    duration: NEW_CAR_DURATION,
+    cycle: "Po odbiorze z salonu",
+    image: NEW_CAR_IMAGE,
+    problem: NEW_CAR_PROBLEM,
+    effect: NEW_CAR_EFFECT,
+    includes: newCarIncludes("3, 4 lub 5 lat"),
+  };
+}

@@ -17,6 +17,7 @@ import {
 import { getContactConfig, type ContactConfig } from "./site-config";
 import { isWinterPricing } from "./pricing";
 import { parsePrice } from "./seo";
+import { newCarPackage, NEW_CAR_SLUG } from "./new-car";
 
 /**
  * Content comes from Sanity and is shaped into the same types the components
@@ -77,8 +78,14 @@ export async function getPackages(): Promise<Service[]> {
 
   // Packages dropped from the offer stay in Sanity (nothing deleted) but are
   // hidden here; their old URLs redirect (see OLD_PACKAGES).
+  // "Ochrona nowego auta" has three variants defined in code (lib/new-car.ts);
+  // its card takes price, time and scope from there, not from Sanity.
   return applySeasonPrices(
-    renumber(list.filter((s) => !(s.slug in OLD_PACKAGES))),
+    renumber(
+      list
+        .filter((s) => !(s.slug in OLD_PACKAGES))
+        .map((s) => (s.slug === NEW_CAR_SLUG ? newCarPackage(s) : s)),
+    ),
   );
 }
 
