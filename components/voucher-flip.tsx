@@ -55,8 +55,14 @@ export function VoucherFlip({
     setFlipped((f) => !f);
   };
 
+  // Corner radius proportional to the card (16px on the 600px desktop card),
+  // so a phone-sized card gets the same shape instead of oversized corners.
+  // The clip-path on the inner layer keeps the corners clipped on mobile
+  // Safari, which ignores overflow:hidden + border-radius on 3D-flipped faces.
   const face =
-    "absolute inset-0 overflow-hidden rounded-2xl [backface-visibility:hidden] [-webkit-backface-visibility:hidden]";
+    "absolute inset-0 rounded-[2.66%/5.65%] [backface-visibility:hidden] [-webkit-backface-visibility:hidden]";
+  const clip =
+    "absolute inset-0 overflow-hidden rounded-[2.66%/5.65%] [clip-path:inset(0_round_2.66%_/_5.65%)] [transform:translateZ(0)]";
 
   return (
     <div ref={box}>
@@ -80,19 +86,21 @@ export function VoucherFlip({
               "shadow-[0_30px_80px_-30px_rgba(0,0,0,0.85)]",
             )}
           >
-            <Image
-              src={front}
-              alt={frontAlt}
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 45vw"
-              className="object-cover"
-            />
-            {/* Light sweep across the foil-like front. */}
-            <span
-              aria-hidden
-              className="media-sheen pointer-events-none absolute inset-0 opacity-60"
-            />
+            <div className={clip}>
+              <Image
+                src={front}
+                alt={frontAlt}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="object-cover"
+              />
+              {/* Light sweep across the foil-like front. */}
+              <span
+                aria-hidden
+                className="media-sheen pointer-events-none absolute inset-0 opacity-60"
+              />
+            </div>
           </div>
           <div
             className={cn(
@@ -100,13 +108,15 @@ export function VoucherFlip({
               "[transform:rotateY(180deg)] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.85)]",
             )}
           >
-            <Image
-              src={back}
-              alt={backAlt}
-              fill
-              sizes="(max-width: 1024px) 100vw, 45vw"
-              className="object-cover"
-            />
+            <div className={clip}>
+              <Image
+                src={back}
+                alt={backAlt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="object-cover"
+              />
+            </div>
           </div>
         </div>
       </button>
