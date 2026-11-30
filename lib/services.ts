@@ -280,7 +280,7 @@ export const SERVICES: Service[] = [
   {
     slug: "ochrona-nowego-auta",
     n: "09",
-    name: "Ochrona nowego auta",
+    name: "Ceramika na nowe auto",
     tagline: "Ceramika dla auta prosto z salonu",
     short:
       "Polerowanie wykończeniowe i ceramika na lakier, felgi i szyby — ochrona od pierwszego dnia.",

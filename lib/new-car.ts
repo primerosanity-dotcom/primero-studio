@@ -79,11 +79,11 @@ export const NEW_CAR_CARE = [
 
 export const NEW_CAR_FAQ: FaqItem[] = [
   {
-    q: "Ile kosztuje ochrona nowego auta?",
+    q: "Ile kosztuje ceramika na nowe auto?",
     a: "Ceramika na 3 lata — od 1 400 zł, na 4 lata — od 1 600 zł, na 5 lat — od 1 900 zł. W cenie jest mycie, dekontaminacja, jednoetapowe polerowanie i antydeszcz na szyby. Ostateczna cena zależy od wielkości auta — potwierdzimy ją przy oddaniu auta, oględziny są bezpłatne.",
   },
   {
-    q: "Ile trwa zabieg?",
+    q: "Ile trwa zabezpieczenie lakieru nowego auta?",
     a: "24 godziny: zostawiasz auto o 9:00, odbierasz je następnego dnia o 9:00. Przez noc powłoka utwardza się w ogrzewanym studiu.",
   },
   {
@@ -112,7 +112,8 @@ export const NEW_CAR_FAQ: FaqItem[] = [
 export function newCarPackage(base: Service): Service {
   return {
     ...base,
-    tagline: "Ceramika dla auta prosto z salonu",
+    name: "Ceramika na nowe auto",
+    tagline: "Powłoka ceramiczna dla auta prosto z salonu",
     short:
       "Jednoetapowe polerowanie, ceramika na 3, 4 lub 5 lat i antydeszcz — gotowe w 24 godziny.",
     price: NEW_CAR_PRICE_FROM,

@@ -68,11 +68,11 @@ export const VOUCHER_TERMS = [
 
 export const VOUCHER_FAQ: FaqItem[] = [
   {
-    q: "Na jaką kwotę można kupić bon podarunkowy?",
+    q: "Na jaką kwotę można kupić bon podarunkowy na detailing?",
     a: "Na dowolną kwotę. Możesz też wybrać konkretny pakiet — wtedy wpisujemy jego nazwę na bonie.",
   },
   {
-    q: "Jak długo jest ważny bon?",
+    q: "Jak długo jest ważny voucher?",
     a: "Termin ważności wybierasz przy zakupie — wpisujemy go na bonie w polu „Ważny do”.",
   },
   {

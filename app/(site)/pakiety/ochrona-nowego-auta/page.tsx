@@ -34,14 +34,14 @@ import {
 } from "@/lib/new-car";
 
 const PATH = `/pakiety/${NEW_CAR_SLUG}`;
-const NAME = "Ochrona nowego auta";
+const NAME = "Ceramika na nowe auto";
 const TAGLINE = "Ceramika dla auta prosto z salonu";
 
 const DESCRIPTION =
-  "Ceramika na nowe auto w Łodzi: polerowanie jednoetapowe, powłoka ceramiczna na 3, 4 lub 5 lat i antydeszcz. Od 1 400 zł, gotowe w 24 godziny.";
+  "Powłoka ceramiczna na nowe auto w Łodzi — zabezpieczenie lakieru nowego auta z polerowaniem i antydeszczem, na 3, 4 lub 5 lat. Cena od 1 400 zł, 24 godziny.";
 
 export const metadata: Metadata = {
-  title: { absolute: "Ceramika na nowe auto Łódź — ochrona lakieru | Primero Studio" },
+  title: { absolute: "Ceramika na nowe auto Łódź — powłoka ceramiczna | Primero Studio" },
   description: DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: {
@@ -76,7 +76,7 @@ export default async function NewCarPage() {
       />
       <JsonLd
         schema={serviceSchema({
-          name: `${NAME} — ceramika na nowe auto`,
+          name: `${NAME} — powłoka ceramiczna i zabezpieczenie lakieru nowego auta`,
           serviceType: "Powłoka ceramiczna na nowe auto",
           description: `${NEW_CAR_PROBLEM} ${DESCRIPTION}`,
           path: PATH,
@@ -124,7 +124,7 @@ export default async function NewCarPage() {
                 >
                   <span className="gold-metallic block">{NAME}</span>
                   <span className="mt-4 block max-w-md font-sans text-lg font-normal normal-case leading-relaxed tracking-normal text-cream/80">
-                    Ceramika na nowe auto prosto z salonu — w Łodzi
+                    Powłoka ceramiczna i zabezpieczenie lakieru nowego auta w Łodzi
                   </span>
                 </Heading>
               </Reveal>
@@ -177,7 +177,7 @@ export default async function NewCarPage() {
                 variant="elegant"
                 className="mt-8 text-[clamp(1.9rem,3.6vw,3rem)] gold-metallic"
               >
-                Wybierz okres ochrony.
+                Powłoka ceramiczna na 3, 4 lub 5 lat.
               </Heading>
             </Reveal>
             <Reveal delay={0.1}>
@@ -195,7 +195,7 @@ export default async function NewCarPage() {
                     <VariantCard
                       n={String(i + 1).padStart(2, "0")}
                       name={v.name}
-                      tagline={`Ochrona nowego auta na ${v.years}`}
+                      tagline={`Zabezpieczenie lakieru nowego auta na ${v.years}`}
                       price={v.price}
                       duration={NEW_CAR_DURATION}
                       includes={includes}
@@ -224,7 +224,7 @@ export default async function NewCarPage() {
           {/* Why */}
           <div className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-2 lg:mt-24">
             <Reveal>
-              <InfoCard label="Dlaczego nowe auto">
+              <InfoCard label="Po co ceramika na nowe auto">
                 <p className="font-sans text-sm leading-relaxed text-cream/70">
                   {NEW_CAR_PROBLEM}
                 </p>
@@ -238,12 +238,12 @@ export default async function NewCarPage() {
           </div>
 
           {/* Process */}
-          <Panel label="Jak to wygląda" title="24 godziny — od salonu do ochrony." className="mt-6">
+          <Panel label="Jak to wygląda" title="Zabezpieczenie lakieru nowego auta w 24 godziny." className="mt-6">
             <Steps steps={NEW_CAR_STEPS} />
           </Panel>
 
           {/* Care */}
-          <Panel label="Po zabiegu" title="Jak dbać o powłokę." className="mt-6">
+          <Panel label="Po zabiegu" title="Jak dbać o powłokę ceramiczną." className="mt-6">
             <CheckList items={NEW_CAR_CARE} className="mt-6 max-w-3xl" />
           </Panel>
 
@@ -260,7 +260,7 @@ export default async function NewCarPage() {
         </div>
       </section>
 
-      <Faq items={NEW_CAR_FAQ} title="Ochrona nowego auta — pytania." />
+      <Faq items={NEW_CAR_FAQ} title="Ceramika na nowe auto — pytania." />
       <LeadSection />
     </>
   );

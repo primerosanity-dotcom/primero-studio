@@ -32,15 +32,15 @@ import {
 } from "@/lib/gift-voucher";
 
 const DESCRIPTION =
-  "Bon podarunkowy na detailing w Łodzi — na dowolną kwotę lub wybrany pakiet, z terminem ważności do wyboru. Płatność gotówką, kartą, BLIK lub przelewem.";
+  "Bon podarunkowy i voucher na detailing w Łodzi — prezent dla kierowcy, męża lub taty. Dowolna kwota lub pakiet, ważność do wyboru, płatność kartą, BLIK lub przelewem.";
 
 export const metadata: Metadata = {
-  title: { absolute: "Bon podarunkowy na detailing auta Łódź | Primero Studio" },
+  title: { absolute: "Bon podarunkowy i voucher na detailing Łódź | Primero Studio" },
   description: DESCRIPTION,
   alternates: { canonical: VOUCHER_PATH },
   openGraph: {
     ...OG_SHARED,
-    title: "Bon podarunkowy — prezent dla kierowcy | Primero Studio",
+    title: "Bon podarunkowy na detailing — prezent dla kierowcy | Primero Studio",
     description: DESCRIPTION,
     url: VOUCHER_PATH,
     type: "article",
@@ -108,7 +108,7 @@ export default async function VoucherPage() {
                 >
                   <span className="gold-metallic block">Bon podarunkowy</span>
                   <span className="mt-4 block max-w-md font-sans text-lg font-normal normal-case leading-relaxed tracking-normal text-cream/80">
-                    Prezent dla kierowcy — detailing auta w Łodzi
+                    Voucher na detailing auta w Łodzi — prezent dla kierowcy
                   </span>
                 </Heading>
               </Reveal>
@@ -158,7 +158,7 @@ export default async function VoucherPage() {
           {/* Occasions + payment */}
           <div className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-2 lg:mt-24">
             <Reveal>
-              <InfoCard label="Na jaką okazję">
+              <InfoCard label="Prezent dla męża, taty, kierowcy">
                 <CheckList items={VOUCHER_OCCASIONS} />
               </InfoCard>
             </Reveal>
@@ -176,7 +176,7 @@ export default async function VoucherPage() {
           </div>
 
           {/* How to buy */}
-          <Panel label="Jak kupić" title="Bon gotowy w trzech krokach." className="mt-6">
+          <Panel label="Jak kupić" title="Jak kupić bon podarunkowy na detailing." className="mt-6">
             <Steps steps={VOUCHER_BUY_STEPS} />
             {opening && (
               <p className="mt-6 font-sans text-[11px] uppercase tracking-[0.18em] text-champagne">
@@ -186,7 +186,7 @@ export default async function VoucherPage() {
           </Panel>
 
           {/* How to use + terms */}
-          <Panel label="Realizacja" title="Jak zrealizować bon." className="mt-6">
+          <Panel label="Realizacja" title="Jak zrealizować voucher." className="mt-6">
             <Steps steps={VOUCHER_USE_STEPS} />
           </Panel>
 
@@ -199,7 +199,7 @@ export default async function VoucherPage() {
           </Reveal>
 
           <RelatedLinks
-            label="Pomysły na prezent — pakiety"
+            label="Pomysły na prezent dla kierowcy — pakiety"
             items={ideas.map((p) => ({
               href: `/pakiety/${p.slug}`,
               title: p.name,
@@ -210,7 +210,7 @@ export default async function VoucherPage() {
         </div>
       </section>
 
-      <Faq items={VOUCHER_FAQ} title="Bon podarunkowy — pytania." />
+      <Faq items={VOUCHER_FAQ} title="Bon podarunkowy na detailing — pytania." />
       <LeadSection />
     </>
   );
