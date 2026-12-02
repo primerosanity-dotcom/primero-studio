@@ -12,6 +12,8 @@ import { ArrowButton } from "@/components/ui/arrow-button";
 import { RelatedLinks } from "@/components/ui/related-links";
 import { Reveal } from "@/components/reveal";
 import { InfoCard } from "@/components/sections/service-detail";
+import { GiftPanel } from "@/components/sections/gift-panel";
+import { hasGift } from "@/lib/gift";
 import {
   CheckList,
   MetaTiles,
@@ -38,7 +40,7 @@ const NAME = "Ceramika na nowe auto";
 const TAGLINE = "Ceramika dla auta prosto z salonu";
 
 const DESCRIPTION =
-  "Powłoka ceramiczna na nowe auto w Łodzi — zabezpieczenie lakieru nowego auta z polerowaniem i antydeszczem, na 3, 4 lub 5 lat. Cena od 1 400 zł, 24 godziny.";
+  "Powłoka ceramiczna na nowe auto w Łodzi — zabezpieczenie lakieru nowego auta z polerowaniem, na 3, 4 lub 5 lat. Cena od 1 400 zł, 24 godziny.";
 
 export const metadata: Metadata = {
   title: { absolute: "Ceramika na nowe auto Łódź — powłoka ceramiczna | Primero Studio" },
@@ -130,9 +132,9 @@ export default async function NewCarPage() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-6 max-w-xl font-sans text-base leading-relaxed text-cream/60">
-                  Jednoetapowe polerowanie, powłoka ceramiczna na 3, 4 lub 5
-                  lat i antydeszcz na szyby. Zostawiasz auto o 9:00, odbierasz
-                  następnego dnia o 9:00.
+                  Jednoetapowe polerowanie i powłoka ceramiczna na 3, 4 lub 5
+                  lat. Zostawiasz auto o 9:00, odbierasz następnego dnia o
+                  9:00.
                 </p>
               </Reveal>
               <Reveal delay={0.15}>
@@ -220,6 +222,8 @@ export default async function NewCarPage() {
               cenę potwierdzamy w studiu, oględziny są bezpłatne.
             </p>
           </div>
+
+          {hasGift(NEW_CAR_SLUG) && <GiftPanel className="mt-10" />}
 
           {/* Why */}
           <div className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-2 lg:mt-24">

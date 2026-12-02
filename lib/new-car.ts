@@ -1,5 +1,6 @@
 import type { FaqItem } from "./faq";
 import type { Service } from "./services";
+import { hasGift, includesWithGift } from "./gift";
 
 /**
  * "Ochrona nowego auta" — ceramic protection for a car straight from the
@@ -28,13 +29,15 @@ export const NEW_CAR_PRICE_FROM = NEW_CAR_VARIANTS[0].price;
 export const NEW_CAR_DURATION = "24 godziny";
 
 export function newCarIncludes(years: string): string[] {
-  return [
+  const all = [
     "Mycie i dekontaminacja lakieru",
     "Jednoetapowe polerowanie (ślady z transportu i salonu)",
     `Powłoka ceramiczna — ${years}`,
     "Antydeszcz na szyby",
     "Certyfikat gwarancyjny",
   ];
+  // While the gift is on, the rain repellent is listed in the gift instead.
+  return hasGift(NEW_CAR_SLUG) ? includesWithGift(all) : all;
 }
 
 export const NEW_CAR_PROBLEM =
@@ -44,7 +47,7 @@ export const NEW_CAR_EFFECT = [
   "Lakier zabezpieczony od pierwszych kilometrów",
   "Usunięte ślady z transportu i salonu",
   "Głęboki połysk i łatwiejsze mycie",
-  "Woda spływa z szyb — lepsza widoczność w deszczu",
+  "Woda i brud łatwiej spływają z lakieru",
 ];
 
 export const NEW_CAR_STEPS = [
@@ -61,7 +64,7 @@ export const NEW_CAR_STEPS = [
   {
     n: "03",
     title: "Polerowanie i ceramika",
-    text: "Jednoetapowe polerowanie usuwa ślady z transportu i salonu. Potem nakładamy powłokę ceramiczną, a na szyby — antydeszcz.",
+    text: "Jednoetapowe polerowanie usuwa ślady z transportu i salonu. Potem nakładamy powłokę ceramiczną.",
   },
   {
     n: "04",
@@ -80,7 +83,7 @@ export const NEW_CAR_CARE = [
 export const NEW_CAR_FAQ: FaqItem[] = [
   {
     q: "Ile kosztuje ceramika na nowe auto?",
-    a: "Ceramika na 3 lata — od 1 400 zł, na 4 lata — od 1 600 zł, na 5 lat — od 1 900 zł. W cenie jest mycie, dekontaminacja, jednoetapowe polerowanie i antydeszcz na szyby. Ostateczna cena zależy od wielkości auta — potwierdzimy ją przy oddaniu auta, oględziny są bezpłatne.",
+    a: "Ceramika na 3 lata — od 1 400 zł, na 4 lata — od 1 600 zł, na 5 lat — od 1 900 zł. W cenie jest mycie, dekontaminacja i jednoetapowe polerowanie. Do końca roku 5 pierwszych aut dostaje w prezencie antydeszcz na przednią szybę i detailing komory silnika (wartość 398 zł). Ostateczna cena zależy od wielkości auta — potwierdzimy ją przy oddaniu auta, oględziny są bezpłatne.",
   },
   {
     q: "Ile trwa zabezpieczenie lakieru nowego auta?",
@@ -115,7 +118,7 @@ export function newCarPackage(base: Service): Service {
     name: "Ceramika na nowe auto",
     tagline: "Powłoka ceramiczna dla auta prosto z salonu",
     short:
-      "Jednoetapowe polerowanie, ceramika na 3, 4 lub 5 lat i antydeszcz — gotowe w 24 godziny.",
+      "Jednoetapowe polerowanie i ceramika na 3, 4 lub 5 lat — gotowe w 24 godziny.",
     price: NEW_CAR_PRICE_FROM,
     priceValue: 1400,
     priceSeason: undefined,

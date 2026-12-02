@@ -9,6 +9,8 @@ import type { Service } from "@/lib/services";
 import { getPackages } from "@/lib/content";
 import { isWinterPricing, WINTER_NOTE } from "@/lib/pricing";
 import type { PackageSeo } from "@/lib/package-seo";
+import { hasGift, includesWithGift } from "@/lib/gift";
+import { GiftPanel } from "./gift-panel";
 
 export function Check() {
   return (
@@ -73,6 +75,8 @@ export async function ServiceDetail({
 }) {
   const others = (await getPackages()).filter((s) => s.slug !== service.slug);
   const winter = isWinterPricing() && Boolean(service.priceSeason);
+  const gift = hasGift(service.slug);
+  const includes = gift ? includesWithGift(service.includes) : service.includes;
 
   const meta = [
     { label: "Cena od", value: service.price },
@@ -211,7 +215,7 @@ export async function ServiceDetail({
 
               <InfoCard label="W pakiecie">
                 <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-1">
-                  {service.includes.map((item) => {
+                  {includes.map((item) => {
                     const slug = serviceHref(item);
                     return (
                       <li key={item} className="flex items-start gap-2.5">
@@ -250,6 +254,8 @@ export async function ServiceDetail({
             </div>
           </div>
         </Reveal>
+
+        {gift && <GiftPanel className="mt-6" />}
 
         {seo?.section && (
           <Reveal>
