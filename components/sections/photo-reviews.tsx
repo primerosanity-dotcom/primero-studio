@@ -69,7 +69,9 @@ export function PhotoReviews({
                       src={`${r.photo}=w900`}
                       alt={`${r.car} — zdjęcie klienta z opinii Google o Primero Studio`}
                       fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      // Served straight from Google's CDN, already sized by
+                      // the =w900 suffix (no Vercel image optimisation).
+                      unoptimized
                       className="object-cover"
                       style={
                         r.zoom

@@ -3,7 +3,7 @@
  * package pages. Texts are copied verbatim from the studio's Google Maps
  * profile; each card links to that exact review (Maps share link).
  *
- * Photos stay on Google's CDN (next/image caches them). `zoom` crops the
+ * Photos are served straight from Google's CDN. `zoom` crops the
  * frame from the top-left corner so licence plates fall outside it.
  */
 export type PhotoReview = {

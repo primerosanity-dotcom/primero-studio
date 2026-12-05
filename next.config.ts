@@ -4,11 +4,7 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   images: {
     // Photos managed in Sanity are served from their CDN.
-    remotePatterns: [
-      { protocol: "https", hostname: "cdn.sanity.io" },
-      // Customer photos attached to Google reviews (lib/photo-reviews.ts).
-      { protocol: "https", hostname: "lh3.googleusercontent.com" },
-    ],
+    remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }],
   },
   async redirects() {
     return [
