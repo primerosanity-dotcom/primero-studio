@@ -5,7 +5,7 @@ import { Reveal } from "@/components/reveal";
 import { getReviews } from "@/lib/content";
 import { GOOGLE_REVIEWS_URL } from "@/lib/reviews";
 
-function GoogleG({ className }: { className?: string }) {
+export function GoogleG({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden>
       <path

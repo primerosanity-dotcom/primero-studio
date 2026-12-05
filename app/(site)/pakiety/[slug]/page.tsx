@@ -9,6 +9,7 @@ import { breadcrumbSchema, OG_SHARED, serviceSchema } from "@/lib/seo";
 import { packageFaq } from "@/lib/faq";
 import { Faq } from "@/components/sections/faq";
 import { ProjectsGrid } from "@/components/sections/projects-grid";
+import { PhotoReviews } from "@/components/sections/photo-reviews";
 import { clampDescription, PACKAGE_SEO } from "@/lib/package-seo";
 import { NEW_CAR_SLUG } from "@/lib/new-car";
 
@@ -91,6 +92,9 @@ export default async function ServicePage({
         })}
       />
       <ServiceDetail service={service} seo={PACKAGE_SEO[slug]} />
+      {slug.startsWith("polerowanie-ceramika") && (
+        <PhotoReviews title="Polerowanie i ceramika — opinie klientów." />
+      )}
       {slug.startsWith("polerowanie-ceramika") && (
         <ProjectsGrid
           index="—"
