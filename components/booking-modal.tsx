@@ -13,11 +13,14 @@ export type BookingSummary = {
   tagline: string;
   /** Display price, e.g. "od 1 900 zł" */
   price: string;
-  cycle: string;
+  /** Recommended frequency — packages only. */
+  cycle?: string;
   duration: string;
   includes: string[];
   /** lead-form service value */
   prefill: string;
+  /** "usluga" for a single service page; packages by default. */
+  kind?: "pakiet" | "usluga";
 };
 
 export function BookingModal({
@@ -59,10 +62,13 @@ export function BookingModal({
   }, [open, onClose, lenis]);
 
   const extraDetails = summary && [
-    `Wybrany pakiet: ${summary.name} — ${summary.tagline}`,
+    summary.kind === "usluga"
+      ? `Wybrana usługa: ${summary.name}`
+      : `Wybrany pakiet: ${summary.name} — ${summary.tagline}`,
     `Cena: ${summary.price}`,
-    "W pakiecie:",
-    ...summary.includes.map((i) => `• ${i}`),
+    ...(summary.includes.length
+      ? ["W pakiecie:", ...summary.includes.map((i) => `• ${i}`)]
+      : []),
   ].join("\n");
 
   return (
@@ -136,16 +142,23 @@ export function BookingModal({
                     {summary.price}
                   </span>
                 </div>
-                <p className="mt-1.5 font-sans text-[13px] text-cream/60">
-                  {summary.tagline}
-                </p>
+                {summary.tagline && (
+                  <p className="mt-1.5 font-sans text-[13px] text-cream/60">
+                    {summary.tagline}
+                  </p>
+                )}
 
                 <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-sans text-[11px] uppercase tracking-[0.14em] text-champagne/80">
-                  <span>{summary.cycle}</span>
-                  <span className="text-cream/30">·</span>
-                  <span>{summary.duration}</span>
+                  {summary.cycle && (
+                    <>
+                      <span>{summary.cycle}</span>
+                      <span className="text-cream/30">·</span>
+                    </>
+                  )}
+                  {summary.duration && <span>{summary.duration}</span>}
                 </div>
 
+                {summary.includes.length > 0 && (
                 <ul className="mt-4 space-y-2 border-t border-cream/10 pt-4">
                   {summary.includes.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
@@ -156,6 +169,7 @@ export function BookingModal({
                     </li>
                   ))}
                 </ul>
+                )}
               </div>
               )}
 

@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema, OG_SHARED, serviceSchema } from "@/lib/seo";
 import { packageFaq } from "@/lib/faq";
 import { Faq } from "@/components/sections/faq";
+import { ProjectsGrid } from "@/components/sections/projects-grid";
 import { clampDescription, PACKAGE_SEO } from "@/lib/package-seo";
 import { NEW_CAR_SLUG } from "@/lib/new-car";
 
@@ -90,6 +91,16 @@ export default async function ServicePage({
         })}
       />
       <ServiceDetail service={service} seo={PACKAGE_SEO[slug]} />
+      {slug.startsWith("polerowanie-ceramika") && (
+        <ProjectsGrid
+          index="—"
+          limit={3}
+          cta
+          match={/ceramik|ceramiczn/i}
+          title="Polerowanie i ceramika — nasze realizacje."
+          intro="Auta z Łodzi, którym przywróciliśmy połysk i zabezpieczyliśmy lakier powłoką ceramiczną. Zobacz efekt i zakres prac przy każdym z nich."
+        />
+      )}
       <Faq items={packageFaq(service)} title={`Pakiet ${service.name} — pytania.`} />
       <LeadSection />
     </>

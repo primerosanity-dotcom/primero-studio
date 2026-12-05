@@ -32,6 +32,9 @@ export async function ProjectsGrid({
   limit,
   cta = false,
   headingAs = "h2",
+  match,
+  title = "Auta, które przeszły przez nasze ręce.",
+  intro = "Każda realizacja to inny lakier, inny stan i inny zakres prac — efekt zawsze ten sam: perfekcja w detalu.",
 }: {
   index?: string;
   /** Show only the first N projects (home teaser). */
@@ -40,9 +43,19 @@ export async function ProjectsGrid({
   cta?: boolean;
   /** "h1" when this section is the page's subject, not a teaser. */
   headingAs?: "h1" | "h2";
+  /** Only projects whose badge / summary / scope matches (e.g. /ceramik/i). */
+  match?: RegExp;
+  title?: string;
+  intro?: string;
 }) {
-  const projects = await getProjects();
+  const all = await getProjects();
+  const matching = match
+    ? all.filter((p) => match.test([p.service, p.short, ...p.steps].join(" ")))
+    : all;
+  // Too few matches → fall back to the latest work rather than a thin block.
+  const projects = matching.length >= (limit ?? 1) ? matching : all;
   const items = limit ? projects.slice(0, limit) : projects;
+  if (items.length === 0) return null;
 
   return (
     <section
@@ -70,13 +83,12 @@ export async function ProjectsGrid({
               variant="elegant"
               className="mt-8 text-[clamp(2.1rem,4.8vw,4.25rem)] gold-metallic"
             >
-              Auta, które przeszły przez nasze ręce.
+              {title}
             </Heading>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-7 max-w-xl font-sans text-base leading-relaxed text-cream/65">
-              Każda realizacja to inny lakier, inny stan i inny zakres prac —
-              efekt zawsze ten sam: perfekcja w detalu.
+              {intro}
             </p>
           </Reveal>
         </div>

@@ -3,6 +3,7 @@ import { Heading } from "@/components/ui/heading";
 import { ArrowButton } from "@/components/ui/arrow-button";
 import { Reveal } from "@/components/reveal";
 import { getReviews } from "@/lib/content";
+import { GOOGLE_REVIEWS_URL } from "@/lib/reviews";
 
 function GoogleG({ className }: { className?: string }) {
   return (
@@ -51,8 +52,9 @@ export async function Reviews({
     reviews: ALL_REVIEWS,
     rating: RATING,
     count: REVIEW_COUNT,
-    googleUrl: GOOGLE_URL,
   } = await getReviews();
+  // Straight to the "Opinie" tab of the Google Maps profile.
+  const GOOGLE_URL = GOOGLE_REVIEWS_URL;
   const REVIEWS = ALL_REVIEWS.slice(0, limit);
 
   return (
@@ -115,7 +117,7 @@ export async function Reviews({
               <a
                 href={GOOGLE_URL}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="group inline-flex items-center gap-3 self-start font-sans text-[0.68rem] font-medium uppercase tracking-[0.26em] text-champagne transition-colors duration-300 hover:text-ink sm:self-auto"
               >
                 Zobacz wszystkie opinie
@@ -148,7 +150,14 @@ export async function Reviews({
           >
             {REVIEWS.map((r, i) => (
               <Reveal key={r.name} delay={0.05 + i * 0.08}>
-                <figure className="flex h-full flex-col rounded-2xl border border-ink/10 bg-cream-soft/60 p-6">
+                <a
+                  href={GOOGLE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Opinia: ${r.name} — przeczytaj w Google Maps`}
+                  className="block h-full"
+                >
+                <figure className="flex h-full flex-col rounded-2xl border border-ink/10 bg-cream-soft/60 p-6 transition-colors duration-500 ease-lux hover:border-champagne/60">
                   <div className="flex items-center gap-3">
                     <span
                       className={`grid h-10 w-10 place-items-center rounded-full font-display text-sm font-semibold ${r.tone}`}
@@ -174,6 +183,7 @@ export async function Reviews({
                     {r.text}
                   </blockquote>
                 </figure>
+                </a>
               </Reveal>
             ))}
           </div>

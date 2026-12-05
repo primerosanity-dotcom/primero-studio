@@ -3,8 +3,8 @@ import { RelatedLinks } from "@/components/ui/related-links";
 import { SectionLabel } from "@/components/ui/section-label";
 import { Heading } from "@/components/ui/heading";
 import { MediaSlot } from "@/components/ui/media-slot";
-import { ArrowButton } from "@/components/ui/arrow-button";
 import { Reveal } from "@/components/reveal";
+import { BookingCta } from "@/components/booking-cta";
 import type { PointService } from "@/lib/individual-services";
 import type { Service } from "@/lib/services";
 import { SERVICE_SEO, type ServicePage } from "@/lib/service-pages";
@@ -67,11 +67,15 @@ export function PointServiceDetail({
   page,
   packages,
   related,
+  deliveryEnabled,
+  fallbackUrl,
 }: {
   service: PointService;
   page: ServicePage | undefined;
   packages: Service[];
   related: PointService[];
+  deliveryEnabled: boolean;
+  fallbackUrl: string;
 }) {
   const h1 = page?.h1 ?? SERVICE_SEO[service.id]?.h1 ?? `${service.title} w Łodzi`;
   const intro = page?.intro ?? [service.desc];
@@ -144,9 +148,21 @@ export function PointServiceDetail({
                     {service.price}
                   </span>
                 )}
-                <ArrowButton href="#kontakt-form" tone="dark">
+                <BookingCta
+                  summary={{
+                    kind: "usluga",
+                    name: service.title,
+                    tagline: "",
+                    price: service.price,
+                    duration: service.duration,
+                    includes: [],
+                    prefill: "inne",
+                  }}
+                  deliveryEnabled={deliveryEnabled}
+                  fallbackUrl={fallbackUrl}
+                >
                   Umów wizytę
-                </ArrowButton>
+                </BookingCta>
               </div>
             </Reveal>
           </div>

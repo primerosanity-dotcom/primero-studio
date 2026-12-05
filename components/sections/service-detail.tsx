@@ -6,7 +6,8 @@ import { MediaSlot } from "@/components/ui/media-slot";
 import { ArrowButton } from "@/components/ui/arrow-button";
 import { Reveal } from "@/components/reveal";
 import type { Service } from "@/lib/services";
-import { getPackages } from "@/lib/content";
+import { getPackages, getSettings } from "@/lib/content";
+import { BookingCta } from "@/components/booking-cta";
 import { isWinterPricing, WINTER_NOTE } from "@/lib/pricing";
 import type { PackageSeo } from "@/lib/package-seo";
 import { hasGift, includesWithGift } from "@/lib/gift";
@@ -73,7 +74,8 @@ export async function ServiceDetail({
   /** Optional search copy for this package (lib/package-seo.ts). */
   seo?: PackageSeo;
 }) {
-  const others = (await getPackages()).filter((s) => s.slug !== service.slug);
+  const [all, { contact }] = await Promise.all([getPackages(), getSettings()]);
+  const others = all.filter((s) => s.slug !== service.slug);
   const winter = isWinterPricing() && Boolean(service.priceSeason);
   const gift = hasGift(service.slug);
   const includes = gift ? includesWithGift(service.includes) : service.includes;
@@ -144,9 +146,21 @@ export async function ServiceDetail({
                     </span>
                   )}
                 </span>
-                <ArrowButton href="#kontakt-form" tone="dark">
+                <BookingCta
+                  summary={{
+                    name: service.name,
+                    tagline: service.tagline,
+                    price: service.price,
+                    cycle: service.cycle,
+                    duration: service.duration,
+                    includes,
+                    prefill: service.prefill,
+                  }}
+                  deliveryEnabled={contact.leadDeliveryEnabled}
+                  fallbackUrl={contact.whatsappUrl ?? contact.instagramUrl}
+                >
                   Umów ten pakiet
-                </ArrowButton>
+                </BookingCta>
               </div>
             </Reveal>
           </div>

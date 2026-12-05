@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
-import { getPackages, getPointService, getPointServices } from "@/lib/content";
+import {
+  getPackages,
+  getPointService,
+  getPointServices,
+  getSettings,
+} from "@/lib/content";
 import { SERVICE_PAGES, SERVICE_SEO } from "@/lib/service-pages";
 import { REMOVED_SERVICES } from "@/lib/individual-services";
 import { serviceName, servicePageFaq } from "@/lib/faq";
@@ -55,10 +60,11 @@ export default async function UslugaPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [service, all, packages] = await Promise.all([
+  const [service, all, packages, { contact }] = await Promise.all([
     getPointService(slug),
     getPointServices(),
     getPackages(),
+    getSettings(),
   ]);
   if (!service) {
     // Services dropped from the price list → the nearest service or package.
@@ -100,6 +106,8 @@ export default async function UslugaPage({
         page={page}
         packages={inPackages}
         related={related}
+        deliveryEnabled={contact.leadDeliveryEnabled}
+        fallbackUrl={contact.whatsappUrl ?? contact.instagramUrl}
       />
       <Faq
         items={faq}
