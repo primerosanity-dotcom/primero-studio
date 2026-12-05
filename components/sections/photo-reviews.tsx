@@ -66,18 +66,13 @@ export function PhotoReviews({
                 <figure className="flex h-full flex-col overflow-hidden rounded-2xl border border-ink/10 bg-cream-soft/60 transition-colors duration-500 ease-lux hover:border-champagne/60">
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-wine-deep">
                     <Image
-                      src={`${r.photo}=w900`}
+                      src={r.photo}
                       alt={`${r.car} — zdjęcie klienta z opinii Google o Primero Studio`}
                       fill
-                      // Served straight from Google's CDN, already sized by
-                      // the =w900 suffix (no Vercel image optimisation).
+                      // Already 1200px / ~150 KB; served as-is so it does not
+                      // count against Vercel's image-optimisation quota.
                       unoptimized
                       className="object-cover"
-                      style={
-                        r.zoom
-                          ? { transform: `scale(${r.zoom.scale})`, transformOrigin: r.zoom.origin }
-                          : undefined
-                      }
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-6">
