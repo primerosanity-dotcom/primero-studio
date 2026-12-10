@@ -151,33 +151,13 @@ export function Lightbox({
                 if (e.target === e.currentTarget) close();
               }}
             >
-              <motion.div
+              <LightboxSlide
                 key={openAt}
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.35, ease: EASE }}
-                drag={images.length > 1 ? "x" : false}
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.5}
-                onDragEnd={(_, info) => {
-                  if (info.offset.x < -60) step(1);
-                  else if (info.offset.x > 60) step(-1);
-                }}
-                className="relative h-full w-full touch-pan-y"
-              >
-                <Image
-                  src={images[openAt]}
-                  alt={
-                    images.length > 1 ? `${alt} — zdjęcie ${openAt + 1}` : alt
-                  }
-                  fill
-                  sizes="100vw"
-                  quality={90}
-                  draggable={false}
-                  className="select-none object-contain"
-                  priority
-                />
-              </motion.div>
+                src={images[openAt]}
+                alt={images.length > 1 ? `${alt} — zdjęcie ${openAt + 1}` : alt}
+                canSwipe={images.length > 1}
+                onStep={step}
+              />
             </div>
 
             {images.length > 1 && (
@@ -237,5 +217,122 @@ export function Lightbox({
           document.body,
         )}
     </>
+  );
+}
+
+const ZOOM = 2.5;
+
+/**
+ * One photo inside the lightbox. Double tap (or double click) zooms in on the
+ * tapped point; while zoomed the photo is dragged to look around and swiping
+ * to the next photo is off. Another double tap zooms back out.
+ */
+function LightboxSlide({
+  src,
+  alt,
+  canSwipe,
+  onStep,
+}: {
+  src: string;
+  alt: string;
+  canSwipe: boolean;
+  onStep: (delta: number) => void;
+}) {
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [zoomed, setZoomed] = useState(false);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [bounds, setBounds] = useState({ w: 0, h: 0 });
+  const lastTap = useRef<{ t: number; x: number; y: number } | null>(null);
+  const down = useRef<{ x: number; y: number } | null>(null);
+
+  const limitX = ((ZOOM - 1) * bounds.w) / 2;
+  const limitY = ((ZOOM - 1) * bounds.h) / 2;
+  const clamp = (v: number, m: number) => Math.max(-m, Math.min(m, v));
+
+  const toggleZoom = (clientX: number, clientY: number) => {
+    const box = boxRef.current?.getBoundingClientRect();
+    if (!box) return;
+    if (zoomed) {
+      setZoomed(false);
+      setPan({ x: 0, y: 0 });
+      return;
+    }
+    const w = box.width;
+    const h = box.height;
+    const dx = clientX - (box.left + w / 2);
+    const dy = clientY - (box.top + h / 2);
+    const mx = ((ZOOM - 1) * w) / 2;
+    const my = ((ZOOM - 1) * h) / 2;
+    setBounds({ w, h });
+    setPan({ x: clamp(-dx * (ZOOM - 1), mx), y: clamp(-dy * (ZOOM - 1), my) });
+    setZoomed(true);
+  };
+
+  return (
+    <motion.div
+      ref={boxRef}
+      initial={{ opacity: 0, scale: 0.98 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.35, ease: EASE }}
+      drag={canSwipe && !zoomed ? "x" : false}
+      dragConstraints={{ left: 0, right: 0 }}
+      dragElastic={0.5}
+      onDragEnd={(_, info) => {
+        if (info.offset.x < -60) onStep(1);
+        else if (info.offset.x > 60) onStep(-1);
+      }}
+      className={`relative h-full w-full overflow-hidden ${
+        zoomed ? "touch-none" : "touch-pan-y"
+      }`}
+    >
+      <motion.div
+        drag={zoomed}
+        dragConstraints={{ left: -limitX, right: limitX, top: -limitY, bottom: limitY }}
+        dragElastic={0.08}
+        dragMomentum={false}
+        animate={{ scale: zoomed ? ZOOM : 1, x: pan.x, y: pan.y }}
+        transition={{ duration: 0.35, ease: EASE }}
+        onDragEnd={(_, info) =>
+          setPan((p) => ({
+            x: clamp(p.x + info.offset.x, limitX),
+            y: clamp(p.y + info.offset.y, limitY),
+          }))
+        }
+        onPointerDown={(e) => {
+          down.current = { x: e.clientX, y: e.clientY };
+        }}
+        onPointerUp={(e) => {
+          const d = down.current;
+          if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 10) {
+            lastTap.current = null;
+            return;
+          }
+          const now = Date.now();
+          const prev = lastTap.current;
+          if (
+            prev &&
+            now - prev.t < 320 &&
+            Math.hypot(e.clientX - prev.x, e.clientY - prev.y) < 40
+          ) {
+            lastTap.current = null;
+            toggleZoom(e.clientX, e.clientY);
+          } else {
+            lastTap.current = { t: now, x: e.clientX, y: e.clientY };
+          }
+        }}
+        className={`relative h-full w-full ${zoomed ? "cursor-grab active:cursor-grabbing" : "cursor-zoom-in"}`}
+      >
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes="100vw"
+          quality={90}
+          draggable={false}
+          className="pointer-events-none select-none object-contain"
+          priority
+        />
+      </motion.div>
+    </motion.div>
   );
 }
