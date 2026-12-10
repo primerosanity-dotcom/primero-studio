@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/smart-image";
 import { cn } from "@/lib/cn";
 import { Lightbox } from "@/components/ui/gallery";
 

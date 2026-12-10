@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { getImageProps } from "next/image";
+import { isSanity, sanityLoader } from "@/components/ui/smart-image";
 import Link from "next/link";
 import { Heading } from "@/components/ui/heading";
 import { ArrowButton } from "@/components/ui/arrow-button";
@@ -40,10 +41,18 @@ export function Hero({
   const common = { alt: HERO_ALT, fill: true, sizes: "100vw", quality: 80 };
   const {
     props: { srcSet: desktopSet },
-  } = getImageProps({ ...common, src: desktopSrc });
+  } = getImageProps({
+    ...common,
+    src: desktopSrc,
+    ...(isSanity(desktopSrc) ? { loader: sanityLoader } : {}),
+  });
   const {
     props: { srcSet: mobileSet, ...img },
-  } = getImageProps({ ...common, src: mobileSrc });
+  } = getImageProps({
+    ...common,
+    src: mobileSrc,
+    ...(isSanity(mobileSrc) ? { loader: sanityLoader } : {}),
+  });
 
   return (
     <section
