@@ -219,6 +219,8 @@ export function Lightbox({
 
 const ZOOM = 2.5;
 const MAX_ZOOM = 4;
+// Released below this scale, the photo returns to its normal size and place.
+const SNAP_BACK = 1.15;
 const SPRING = { duration: 0.35, ease: EASE };
 
 type Pt = { x: number; y: number };
@@ -286,7 +288,7 @@ function LightboxSlide({
 
   // Animate to a resting state that keeps the photo inside the screen.
   const settle = (s: number, tx: number, ty: number) => {
-    if (s < 1.03) {
+    if (s < SNAP_BACK) {
       s = 1;
       tx = 0;
       ty = 0;
@@ -383,10 +385,15 @@ function LightboxSlide({
 
     if (st.mode === "pinch") {
       if (left === 1) {
-        // Keep moving with the finger that stayed down.
-        const [p] = [...pointers.current.values()];
-        beginSingle(p);
-        if ((st.mode as string) !== "pan") st.mode = "none";
+        // Pinched back to normal size (or smaller): snap home right away;
+        // otherwise keep moving with the finger that stayed down.
+        if (scale.get() < SNAP_BACK) {
+          settle(1, 0, 0);
+          st.mode = "none";
+        } else {
+          const [p] = [...pointers.current.values()];
+          beginSingle(p);
+        }
       } else if (left === 0) {
         settle(scale.get(), x.get(), y.get());
       }
@@ -399,7 +406,8 @@ function LightboxSlide({
       if (dx < -60) onStep(1);
       else if (dx > 60) onStep(-1);
       else animate(x, 0, SPRING);
-    } else if (st.mode === "pan") {
+    } else {
+      // Whatever gesture just ended, never leave the photo shrunk or adrift.
       settle(scale.get(), x.get(), y.get());
     }
 
