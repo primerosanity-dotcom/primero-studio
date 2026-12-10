@@ -416,6 +416,18 @@ function LightboxSlide({
       return;
     }
     const p = { x: e.clientX, y: e.clientY };
+    const outside = () => {
+      const { w, h } = fitted();
+      const c = center();
+      return Math.abs(p.x - c.x) > w / 2 || Math.abs(p.y - c.y) > h / 2;
+    };
+    // Mouse: one click on the photo zooms in, the next click zooms back out;
+    // a click beside the photo closes the viewer.
+    if (e.pointerType === "mouse") {
+      if (scale.get() === 1 && outside()) onClose();
+      else onDoubleTap(p);
+      return;
+    }
     const now = Date.now();
     const prev = lastTap.current;
     if (prev && now - prev.t < 320 && Math.hypot(p.x - prev.p.x, p.y - prev.p.y) < 40) {
@@ -425,24 +437,25 @@ function LightboxSlide({
     }
     lastTap.current = { t: now, p };
     // A tap beside the photo (not on it) closes, like the old backdrop.
-    if (scale.get() === 1) {
-      const { w, h } = fitted();
-      const c = center();
-      if (Math.abs(p.x - c.x) > w / 2 || Math.abs(p.y - c.y) > h / 2) onClose();
-    }
+    if (scale.get() === 1 && outside()) onClose();
   };
 
-  // Trackpad pinch arrives as ctrl + wheel; it must be non-passive to stop
-  // the browser from zooming the whole page instead.
+  // The mouse wheel zooms at the cursor; a trackpad pinch arrives as
+  // ctrl + wheel. The listener must be non-passive to stop the browser from
+  // scrolling or zooming the page instead.
   useEffect(() => {
     const el = boxRef.current;
     if (!el) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const onWheel = (e: WheelEvent) => {
-      if (!e.ctrlKey) return;
       e.preventDefault();
+      // Pixels for a trackpad, lines or pages for some mice.
+      const dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1);
+      // A pinch gives small, frequent deltas; a wheel notch is ~100px and
+      // should zoom about 25% per notch.
+      const step = e.ctrlKey ? dy * 0.01 : Math.sign(dy) * Math.min(Math.abs(dy), 120) * 0.0022;
       const s0 = scale.get();
-      const s = Math.max(1, Math.min(MAX_ZOOM, s0 * Math.exp(-e.deltaY * 0.01)));
+      const s = Math.max(1, Math.min(MAX_ZOOM, s0 * Math.exp(-step)));
       const t = anchor({ x: e.clientX, y: e.clientY }, s, s0, { x: x.get(), y: y.get() });
       scale.set(s);
       x.set(t.x);
