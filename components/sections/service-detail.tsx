@@ -170,6 +170,7 @@ export async function ServiceDetail({
               src={service.image}
               alt={`${service.name} — ${service.tagline}`}
               priority
+              zoom
               sizes="(max-width: 1024px) 100vw, 45vw"
               className="aspect-[16/10] w-full rounded-2xl sm:aspect-[16/9] lg:aspect-[4/3]"
             />

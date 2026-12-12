@@ -1,10 +1,13 @@
 import Image from "@/components/ui/smart-image";
 import { cn } from "@/lib/cn";
+import { ZoomOpen } from "@/components/ui/zoom-open";
 
 /**
  * A drop-in image slot. Leave `src` empty to show a styled placeholder
  * (a glossy dark car-panel abstraction). To use a real photo, drop the file
  * in /public/images and pass e.g. src="/images/hero.jpg".
+ * With `zoom`, a real photo opens full-screen on click (gallery viewer);
+ * `zoomImages` lets the viewer page on to more photos after it.
  */
 export function MediaSlot({
   src,
@@ -15,6 +18,8 @@ export function MediaSlot({
   className,
   vignette = true,
   tone = "dark",
+  zoom,
+  zoomImages,
 }: {
   src?: string;
   alt?: string;
@@ -24,14 +29,17 @@ export function MediaSlot({
   className?: string;
   vignette?: boolean;
   tone?: "dark" | "light";
+  zoom?: boolean;
+  zoomImages?: string[];
 }) {
   const light = tone === "light";
-  return (
+  const zoomable = Boolean(zoom && src);
+  const slot = (
     <div
       className={cn(
         "relative overflow-hidden",
         light ? "bg-cream-soft" : "bg-wine-deep",
-        className,
+        zoomable ? "absolute inset-0" : className,
       )}
     >
       {src ? (
@@ -41,7 +49,11 @@ export function MediaSlot({
           fill
           priority={priority}
           sizes={sizes}
-          className="object-cover"
+          className={cn(
+            "object-cover",
+            zoomable &&
+              "transition-transform duration-700 ease-lux group-hover:scale-[1.03]",
+          )}
         />
       ) : (
         <div
@@ -81,5 +93,16 @@ export function MediaSlot({
         </span>
       )}
     </div>
+  );
+
+  if (!zoomable || !src) return slot;
+  return (
+    <ZoomOpen
+      images={[src, ...(zoomImages ?? []).filter((s) => s !== src)]}
+      alt={alt}
+      className={className}
+    >
+      {slot}
+    </ZoomOpen>
   );
 }
