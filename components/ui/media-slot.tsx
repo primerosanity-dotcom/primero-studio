@@ -37,9 +37,9 @@ export function MediaSlot({
   const slot = (
     <div
       className={cn(
-        "relative overflow-hidden",
+        "overflow-hidden",
         light ? "bg-cream-soft" : "bg-wine-deep",
-        zoomable ? "absolute inset-0" : className,
+        zoomable ? "absolute inset-0" : cn("relative", className),
       )}
     >
       {src ? (
